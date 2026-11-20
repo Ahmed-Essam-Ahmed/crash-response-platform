@@ -1,0 +1,46 @@
+# Whole platform on ONE server (e.g. a free VM):
+#   AI :7001 · hospital backend :8000 · analytics :8001 · website :80
+#
+#   cp .env.example .env   # set PUBLIC_HOST + INGEST_API_KEY
+#   mkdir -p models        # put random_forest_v1_final.joblib here
+#   docker compose up -d --build
+#
+# One server on purpose: analytics reads the hospital SQLite file directly,
+# so backend and analytics must share the same disk (the `data` volume).
+services:
+  ai:
+    build: ../ai-model/serve
+    ports: ["7001:7001"]
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+
+  backend:
+    build: ../hospital-website/backend
+    ports: ["8000:8000"]
+    volumes: ["data:/data"]
+    environment:
+      INGEST_API_KEY: ${INGEST_API_KEY:?set INGEST_API_KEY in .env}
+      SEED_DEMO_LOGIN: ${SEED_DEMO_LOGIN:-1}
+      DEMO_SOURCE: ${DEMO_SOURCE:-off}
+    restart: unless-stopped
+
+  analytics:
+    build: ../data-analytics/service
+    ports: ["8001:8001"]
+    volumes: ["data:/data"]  # analytics opens the DB read-only itself
+    depends_on: [backend]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../hospital-website/web
+      args:
+        VITE_API: http://${PUBLIC_HOST:?set PUBLIC_HOST in .env}:8000
+        VITE_WS: ws://${PUBLIC_HOST}:8000
+        VITE_ANALYTICS_API: http://${PUBLIC_HOST}:8001
+    ports: ["80:80"]
+    depends_on: [backend, analytics]
+    restart: unless-stopped
+
+volumes:
+  data:
