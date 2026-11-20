@@ -30,7 +30,12 @@ DEMO_TRIP_PREFIXES = tuple(
 TOKEN_TTL_HOURS = int(os.environ.get("TOKEN_TTL_HOURS", "720"))
 PASSWORD_ITERATIONS = int(os.environ.get("PASSWORD_ITERATIONS", "240000"))
 
-OFFER_WINDOW_MINUTES = float(os.environ.get("OFFER_WINDOW_MINUTES", "10"))
+# How long ONE hospital has to accept before the case moves to the next
+# nearest. Kept short: a crash victim cannot wait 10 minutes per hospital.
+OFFER_WINDOW_MINUTES = float(os.environ.get("OFFER_WINDOW_MINUTES", "1.5"))
+# How long the final all-hospitals broadcast stays open, and how long a case
+# waits for capacity before it is closed as unclaimed.
+BROADCAST_WINDOW_MINUTES = float(os.environ.get("BROADCAST_WINDOW_MINUTES", "10"))
 BROADCAST_AFTER_STAGES = int(os.environ.get("BROADCAST_AFTER_STAGES", "3"))
 ESCALATION_TICK_SECONDS = float(os.environ.get("ESCALATION_TICK_SECONDS", "5"))
 
@@ -42,6 +47,14 @@ NOMINATIM_TIMEOUT = float(os.environ.get("NOMINATIM_TIMEOUT", "6"))
 ROAD_ROUTER_URL = os.environ.get("ROAD_ROUTER_URL", "https://router.project-osrm.org/route/v1/driving")
 ROAD_ROUTER_TIMEOUT = float(os.environ.get("ROAD_ROUTER_TIMEOUT", "5"))
 ROAD_ROUTER_ENABLED = os.environ.get("ROAD_ROUTER_ENABLED", "on") == "on"
+# Rank hospitals by road driving time (OSRM table) instead of straight-line
+# distance. Falls back to straight-line if the router is unreachable.
+ROAD_TABLE_URL = os.environ.get(
+    "ROAD_TABLE_URL", ROAD_ROUTER_URL.replace("/route/", "/table/")
+)
+ROAD_RANKING_ENABLED = os.environ.get("ROAD_RANKING_ENABLED", "on") == "on"
+# Only the N nearest (straight-line) hospitals are timed by road.
+ROAD_RANKING_SHORTLIST = int(os.environ.get("ROAD_RANKING_SHORTLIST", "8"))
 
 SEED_DEMO_LOGIN = os.environ.get("SEED_DEMO_LOGIN", "1") == "1"
 

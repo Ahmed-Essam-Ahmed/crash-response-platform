@@ -10,9 +10,15 @@ import uuid
 from datetime import datetime, timedelta
 
 from .. import models
-from ..config import BROADCAST_AFTER_STAGES, OFFER_WINDOW_MINUTES
+from ..config import (
+    BROADCAST_AFTER_STAGES,
+    BROADCAST_WINDOW_MINUTES,
+    OFFER_WINDOW_MINUTES,
+    ROAD_RANKING_SHORTLIST,
+)
 from ..domain import geo, lifecycle, triage
 from ..realtime import realtime
+from . import routing
 
 PENDING = "pending"
 ACCEPTED = "accepted"
@@ -51,7 +57,33 @@ def eligible_hospitals(db, incident) -> list[tuple[models.Hospital, float]]:
             continue
         ranked.append((hospital, geo.haversine_m(hospital.lat, hospital.lon, scene["lat"], scene["lon"])))
 
-    return sorted(ranked, key=lambda pair: pair[1])
+    ranked.sort(key=lambda pair: pair[1])
+    return _rank_by_road(ranked, scene)
+
+
+def _rank_by_road(ranked, scene) -> list[tuple[models.Hospital, float]]:
+    """Re-order the nearest hospitals by real driving time to the scene.
+
+    A hospital across a river can be close in a straight line but far by
+    road. Only the shortlist is timed (one router call); if the router is
+    down the straight-line order stands. Distances become road metres.
+    """
+    shortlist = ranked[:ROAD_RANKING_SHORTLIST]
+    travel = routing.road_travel_to(
+        scene["lat"], scene["lon"], [(h.lat, h.lon) for h, _ in shortlist]
+    )
+    if travel is None:
+        return ranked
+
+    timed, untimed = [], []
+    for (hospital, straight_m), leg in zip(shortlist, travel):
+        if leg is None:
+            untimed.append((hospital, straight_m))
+            continue
+        seconds, road_m = leg
+        timed.append((seconds, hospital, road_m if road_m is not None else straight_m))
+    timed.sort(key=lambda item: item[0])
+    return [(h, d) for _, h, d in timed] + untimed + ranked[ROAD_RANKING_SHORTLIST:]
 
 
 def _offer_to(db, incident, hospital, distance, stage, window_minutes) -> models.CaseOffer:
@@ -84,7 +116,7 @@ def _broadcast(db, incident, ranked) -> list[models.CaseOffer]:
     incident.broadcast_open = True
     already = {o.hospital_id for o in incident.offers}
     created = [
-        _offer_to(db, incident, hospital, distance, stage=BROADCAST_STAGE, window_minutes=OFFER_WINDOW_MINUTES)
+        _offer_to(db, incident, hospital, distance, stage=BROADCAST_STAGE, window_minutes=BROADCAST_WINDOW_MINUTES)
         for hospital, distance in ranked
         if hospital.id not in already
     ]
@@ -153,7 +185,7 @@ def expire_lapsed_broadcasts(db) -> list[str]:
     while it is still waiting for an eligible hospital to free capacity.
     """
     now = datetime.utcnow()
-    cutoff = now - timedelta(minutes=OFFER_WINDOW_MINUTES)
+    cutoff = now - timedelta(minutes=BROADCAST_WINDOW_MINUTES)
     closed = []
     waiting = (
         db.query(models.Incident)

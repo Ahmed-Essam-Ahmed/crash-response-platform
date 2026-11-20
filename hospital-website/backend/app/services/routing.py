@@ -2,7 +2,13 @@ import json
 import urllib.parse
 import urllib.request
 
-from ..config import ROAD_ROUTER_ENABLED, ROAD_ROUTER_TIMEOUT, ROAD_ROUTER_URL
+from ..config import (
+    ROAD_RANKING_ENABLED,
+    ROAD_ROUTER_ENABLED,
+    ROAD_ROUTER_TIMEOUT,
+    ROAD_ROUTER_URL,
+    ROAD_TABLE_URL,
+)
 from ..domain import geo
 
 USER_AGENT = "crash-response-platform/3.0 (ambulance routing)"
@@ -70,5 +76,59 @@ def routes_for_incident(hospital_lat, hospital_lon, crash_lat, crash_lon) -> dic
     }
 
 
+_TRAVEL_CACHE: dict[tuple, list] = {}
+
+
+def _fetch_table(scene_lat, scene_lon, origins: list) -> list | None:
+    """One OSRM table call: driving time/distance from every origin to the scene."""
+    coords = [f"{scene_lon},{scene_lat}"] + [f"{lon},{lat}" for lat, lon in origins]
+    url = f"{ROAD_TABLE_URL}/{';'.join(coords)}?" + urllib.parse.urlencode(
+        {
+            "sources": ";".join(str(i) for i in range(1, len(coords))),
+            "destinations": "0",
+            "annotations": "duration,distance",
+        }
+    )
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=ROAD_ROUTER_TIMEOUT) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    if data.get("code") != "Ok":
+        return None
+    durations = data.get("durations") or []
+    distances = data.get("distances") or [[None]] * len(durations)
+    if len(durations) != len(origins):
+        return None
+    return [
+        (row[0], dist_row[0]) if row and row[0] is not None else None
+        for row, dist_row in zip(durations, distances)
+    ]
+
+
+def road_travel_to(scene_lat, scene_lon, origins: list) -> list | None:
+    """Driving (seconds, metres) from each (lat, lon) origin to the scene.
+
+    Returns None when road ranking is off or the router fails, so the caller
+    keeps straight-line order. Entries are None for unreachable origins.
+    """
+    if not ROAD_RANKING_ENABLED or not origins:
+        return None
+    key = (round(scene_lat, 4), round(scene_lon, 4)) + tuple(
+        (round(lat, 4), round(lon, 4)) for lat, lon in origins
+    )
+    if key in _TRAVEL_CACHE:
+        return _TRAVEL_CACHE[key]
+    try:
+        result = _fetch_table(scene_lat, scene_lon, origins)
+    except Exception:
+        result = None
+    if result is None:
+        return None
+    if len(_TRAVEL_CACHE) >= _CACHE_LIMIT:
+        _TRAVEL_CACHE.clear()
+    _TRAVEL_CACHE[key] = result
+    return result
+
+
 def clear_cache() -> None:
     _CACHE.clear()
+    _TRAVEL_CACHE.clear()
