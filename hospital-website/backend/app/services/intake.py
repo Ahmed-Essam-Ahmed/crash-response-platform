@@ -25,7 +25,7 @@ def build_patient(db, payload: dict) -> models.PatientProfile:
         full_name=patient.get("name") or patient.get("full_name"),
         age=patient.get("age"),
         blood_type=patient.get("blood_type") or patient.get("bloodType"),
-        gender=patient.get("gender"),
+        gender=patient.get("sex") or patient.get("gender"),
         conditions=_json_list(patient.get("conditions") or patient.get("medical_conditions")),
         medications=_json_list(patient.get("medications")),
         allergies=_json_list(patient.get("allergies")),

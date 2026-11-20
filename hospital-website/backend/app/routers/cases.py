@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from .. import models, serializers
 from ..db import get_db
 from ..deps import ingest_key
+from ..domain import lifecycle
 from ..services import intake
 
 router = APIRouter(prefix="/cases", tags=["cases"])
@@ -30,6 +31,7 @@ class PatientPayload(BaseModel):
     name: str | None = None
     age: int | None = Field(default=None, ge=0, le=130)
     blood_type: str | None = None
+    sex: str | None = None  # canonical (contracts/README.md); mapped to gender
     gender: str | None = None
     conditions: list[str] | None = None
     medications: list[str] | None = None
@@ -67,3 +69,25 @@ async def report_case(payload: CasePayload, db: Session = Depends(get_db)):
         raise HTTPException(status_code=422, detail="location needs lat and lon")
     incident = await intake.create_case(db, payload.model_dump(exclude_none=True))
     return serializers.incident_to_dict(incident, include_events=False)
+
+
+@router.get("/{alert_id}/status", dependencies=[Depends(ingest_key)])
+def case_status(alert_id: str, db: Session = Depends(get_db)):
+    """What the phone shows the driver after reporting: has a hospital taken
+    the case, and how far is the ambulance. Compact on purpose — the app
+    already holds the patient data it sent."""
+    incident = db.query(models.Incident).filter(models.Incident.alert_id == alert_id).first()
+    if incident is None:
+        raise HTTPException(status_code=404, detail="unknown alert_id")
+    hospital = incident.hospital
+    return {
+        "alert_id": incident.alert_id,
+        "status": incident.status,
+        "status_step": lifecycle.step_index(incident.status),
+        "accepted": incident.hospital_id is not None,
+        "hospital": None
+        if hospital is None
+        else {"name": hospital.name, "lat": hospital.lat, "lon": hospital.lon},
+        "eta_scene_seconds": incident.eta_scene_seconds,
+        "updated_at": serializers._iso(incident.updated_at),
+    }
