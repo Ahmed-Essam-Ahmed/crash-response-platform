@@ -60,3 +60,22 @@ def test_example_from_spec_and_validation():
     assert r.json()["features"]["speed_drop"] == 5.0
     assert client.post("/predict", json={"gsensor": [], "gyro": [], "gps_speed": []}).status_code == 422
     assert client.post("/predict", json={"gsensor": [[1, 2]], "gyro": [[1, 2, 3]], "gps_speed": [1]}).status_code == 422
+
+
+def test_phone_rate_is_resampled_to_training_length():
+    """A 50 Hz phone window (800 rows) gives the same features as the same
+    signal at the 100 Hz training rate (1600 rows)."""
+    t50 = np.linspace(0, 16, 800)
+    t100 = np.linspace(0, 16, 1600)
+
+    def sig(t):
+        a = 1 + 3 * np.exp(-((t - 6) ** 2) / 0.02)
+        return np.stack([0 * t, 0 * t, a], axis=1).tolist()
+
+    gyro50 = np.zeros((800, 3)).tolist()
+    gyro100 = np.zeros((1600, 3)).tolist()
+    f50 = extract_features(sig(t50), gyro50, [60] * 6 + [0] * 10)
+    f100 = extract_features(sig(t100), gyro100, [60] * 6 + [0] * 10)
+    assert abs(f50["accel_mean"] - f100["accel_mean"]) < 0.01
+    assert abs(f50["accel_max"] - f100["accel_max"]) < 0.2
+    assert f50["speed_drop"] == f100["speed_drop"] == 60

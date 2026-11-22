@@ -2,5 +2,6 @@ fastapi
 uvicorn
 numpy
 pandas
-scikit-learn
+# Must match the version the model was saved with (random_forest_v1_final.joblib).
+scikit-learn==1.9.1
 joblib

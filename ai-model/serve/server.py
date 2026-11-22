@@ -28,6 +28,10 @@ FEATURES = [
 ]
 DEFAULT_THRESHOLD = 0.190
 
+# Training windows (VZCrash): 16 s, g-sensor and gyro at 100 Hz, speed at 1 Hz.
+TRAIN_IMU_ROWS = 1600
+TRAIN_SPEED_ROWS = 16
+
 
 class PredictRequest(BaseModel):
     gsensor: List[List[float]] = Field(..., description="[[x,y,z],...] in g")
@@ -35,11 +39,34 @@ class PredictRequest(BaseModel):
     gps_speed: List[float] = Field(..., description="km/h")
 
 
-def extract_features(gsensor, gyro, gps_speed):
-    """Identical to the training feature extraction."""
-    accel = np.linalg.norm(np.asarray(gsensor, dtype=np.float32), axis=1)
-    gyro_mag = np.linalg.norm(np.asarray(gyro, dtype=np.float32), axis=1)
+def resample(values, rows):
+    """Linear resampling to the training length, so a phone at 50 Hz (or a
+    window that is a little short/long) looks like a 100 Hz VZCrash window."""
+    arr = np.asarray(values, dtype=np.float32)
+    if len(arr) == rows:
+        return arr
+    if len(arr) == 1:
+        return np.repeat(arr, rows, axis=0)
+    src = np.linspace(0.0, 1.0, len(arr))
+    dst = np.linspace(0.0, 1.0, rows)
+    if arr.ndim == 1:
+        return np.interp(dst, src, arr).astype(np.float32)
+    return np.stack([np.interp(dst, src, arr[:, i]) for i in range(arr.shape[1])], axis=1).astype(
+        np.float32
+    )
+
+
+def extract_features(gsensor, gyro, gps_speed, match_training=True):
+    """Identical to the training feature extraction (after resampling)."""
+    g = np.asarray(gsensor, dtype=np.float32)
+    gy = np.asarray(gyro, dtype=np.float32)
     speed = np.asarray(gps_speed, dtype=np.float32)
+    if match_training:
+        g = resample(g, TRAIN_IMU_ROWS)
+        gy = resample(gy, TRAIN_IMU_ROWS)
+        speed = resample(speed, TRAIN_SPEED_ROWS)
+    accel = np.linalg.norm(g, axis=1)
+    gyro_mag = np.linalg.norm(gy, axis=1)
     return {
         "accel_max": float(accel.max()),
         "accel_mean": float(accel.mean()),
@@ -84,6 +111,7 @@ class Predictor:
             "crash_score": round(score, 4),
             "model_version": self.version,
             "features": feats,
+            "input_rows": {"gsensor": len(req.gsensor), "gyro": len(req.gyro), "gps_speed": len(req.gps_speed)},
         }
 
 

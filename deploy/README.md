@@ -30,6 +30,10 @@ flutter build apk --dart-define=AI_API_URL=http://<PUBLIC_HOST>:7001 ^
 Plain `http://` works in **debug** builds only. For a release APK put the
 server behind HTTPS (e.g. Caddy with a free domain) and use `https://` URLs.
 
+**Memory:** the model needs about 600 MB of RAM once loaded, so the server
+needs at least 1 GB in total (2 GB is comfortable with the other services).
+Render's free plan (512 MB) is too small for it.
+
 ## AI model alone on Cloud Run
 ```bash
 cd ai-model/serve && cp ../models/random_forest_v1_final.joblib .
