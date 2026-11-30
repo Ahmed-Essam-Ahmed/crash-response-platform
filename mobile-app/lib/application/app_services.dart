@@ -12,6 +12,8 @@ import '../services/location/location_provider.dart';
 import '../services/mocks/mock_driving_detector.dart';
 import '../services/mocks/mock_severity_client.dart';
 import '../services/notifications/alert_dispatcher.dart';
+import '../services/notifications/composite_dispatcher.dart';
+import '../services/notifications/device_sms_dispatcher.dart';
 import '../services/notifications/queued_dispatcher.dart';
 import '../services/notifications/telegram_dispatcher.dart';
 import '../services/notifications/twilio_dispatcher.dart';
@@ -165,14 +167,25 @@ class AppServices {
     );
   }
 
-  /// Automatic alert channel, from secrets.json (see README):
-  /// Telegram bot (free) → Twilio SMS + call (paid) → one-tap SMS composer.
+  /// Automatic alert channels (keys from secrets.json, see README):
+  ///   Telegram bot (free)                        ─┐ run together
+  ///   SIM SMS + call (free, Android) → Twilio    ─┘ (Twilio only if SIM fails)
+  ///   none of them → one-tap SMS composer / call buttons.
   static AlertDispatcher _pickDispatcher() {
     final telegram = TelegramConfig.fromEnvironment;
-    if (telegram.isConfigured) return TelegramAlertDispatcher(telegram);
     const twilio = TwilioConfig.fromEnvironment;
-    if (twilio.isConfigured) return TwilioAlertDispatcher(twilio);
-    return LocalOnlyAlertDispatcher();
+    final phoneChain = <AlertDispatcher>[
+      if (MethodChannelTelephony.isSupportedPlatform) DeviceSmsDispatcher(),
+      if (twilio.isConfigured) TwilioAlertDispatcher(twilio),
+    ];
+    final channels = <AlertDispatcher>[
+      if (telegram.isConfigured) TelegramAlertDispatcher(telegram),
+      if (phoneChain.length == 1) phoneChain.single,
+      if (phoneChain.length > 1) FallbackAlertDispatcher(phoneChain),
+    ];
+    if (channels.isEmpty) return LocalOnlyAlertDispatcher();
+    if (channels.length == 1) return channels.single;
+    return CompositeAlertDispatcher(channels);
   }
 
   final DrivingDetector drivingDetector;

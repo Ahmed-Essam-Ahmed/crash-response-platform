@@ -45,6 +45,18 @@ class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindi
       'iPhone: reads the motion sensors to detect an impact. Android: recognises that you are driving.',
       'Without it, detection is limited — start driving mode manually.',
     ),
+    AppPermission.sms: (
+      Icons.sms_outlined,
+      'Send SMS',
+      'Texts your emergency contacts your location automatically after a crash.',
+      'Without it, someone has to tap the SMS button on the emergency screen.',
+    ),
+    AppPermission.phone: (
+      Icons.call_outlined,
+      'Phone calls',
+      'Calls your first emergency contact automatically after a crash.',
+      'Without it, someone has to tap the call button on the emergency screen.',
+    ),
   };
 
   PermissionService get _svc => context.read<AppServices>().permissions;
