@@ -24,10 +24,12 @@ REM Location on + GPS in Cairo, so alerts contain a map link.
 %ADB% -s emulator-5554 shell cmd location set-location-enabled true >nul 2>&1
 %ADB% -s emulator-5554 emu geo fix 31.2357 30.0444 >nul 2>&1
 
+REM --no-enable-impeller: on this PC's emulator GPU, Flutter's Impeller
+REM renderer shows only a blank white screen. Real phones are not affected.
 echo Building and installing SafeDrive (first time 3-5 minutes)...
 if exist secrets.json (
-  call flutter run -d emulator-5554 --dart-define-from-file=secrets.json
+  call flutter run -d emulator-5554 --no-enable-impeller --dart-define-from-file=secrets.json
 ) else (
-  call flutter run -d emulator-5554
+  call flutter run -d emulator-5554 --no-enable-impeller
 )
 pause
