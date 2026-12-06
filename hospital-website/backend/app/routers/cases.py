@@ -5,8 +5,8 @@ from sqlalchemy.orm import Session
 from .. import models, serializers
 from ..db import get_db
 from ..deps import ingest_key
-from ..domain import lifecycle
-from ..services import intake
+from ..domain import geo, lifecycle, triage
+from ..services import intake, offers
 
 router = APIRouter(prefix="/cases", tags=["cases"])
 
@@ -116,6 +116,45 @@ def recent_cases(limit: int = 10, db: Session = Depends(get_db)):
         .all()
     )
     return [case_summary(i) for i in rows]
+
+
+@router.get("/eligibility", dependencies=[Depends(ingest_key)])
+def eligibility(lat: float, lon: float, severity: float = 9.0, limit: int = 8, db: Session = Depends(get_db)):
+    """Why a case at (lat, lon) goes where it goes: the nearest hospitals with
+    their trauma level, free beds and free ambulances, whether each can take
+    the case, and the order offers would actually be made in."""
+    severity = max(SEVERITY_MIN, min(SEVERITY_MAX, severity))
+    destination = triage.destination_for(severity)
+    rows = []
+    for h in db.query(models.Hospital).all():
+        reasons = []
+        if not triage.accepts(h.trauma_level, destination):
+            reasons.append(f"trauma level {h.trauma_level} too low for {destination.value}")
+        if h.free_beds <= 0:
+            reasons.append("no free beds")
+        if h.spare_ambulances <= 0:
+            reasons.append("no free ambulances")
+        rows.append({
+            "hospital": h.name,
+            "code": h.code,
+            "lat": h.lat,
+            "lon": h.lon,
+            "straight_m": round(geo.haversine_m(h.lat, h.lon, lat, lon)),
+            "trauma_level": h.trauma_level,
+            "free_beds": h.free_beds,
+            "free_ambulances": h.spare_ambulances,
+            "eligible": not reasons,
+            "why_not": reasons,
+        })
+    rows.sort(key=lambda r: r["straight_m"])
+    probe = models.Incident(lat=lat, lon=lon, destination=destination.value)
+    order = [h.name for h, _ in offers.eligible_hospitals(db, probe)]
+    return {
+        "severity": severity,
+        "destination": destination.value,
+        "offer_order": order[: max(1, min(limit, 50))],
+        "nearest": rows[: max(1, min(limit, 50))],
+    }
 
 
 @router.get("/{alert_id}/status", dependencies=[Depends(ingest_key)])

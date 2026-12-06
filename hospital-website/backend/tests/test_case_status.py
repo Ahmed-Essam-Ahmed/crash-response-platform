@@ -82,3 +82,15 @@ class CaseStatusTest(unittest.TestCase):
         rows = self.client.get("/cases/recent?limit=5", headers=KEY).json()
         self.assertEqual([r["alert_id"] for r in rows], [second.alert_id, first.alert_id])
         self.assertEqual(rows[0]["offered_to"], [])  # no hospitals seeded
+
+    def test_eligibility_explains_who_is_skipped(self):
+        h = self._riverside()
+        h.ambulances_available = 0
+        self.db.commit()
+        body = self.client.get(
+            "/cases/eligibility?lat=30.0482&lon=31.2322&severity=9", headers=KEY
+        ).json()
+        self.assertEqual(body["destination"], "trauma_centre")
+        self.assertEqual(body["offer_order"], [])
+        self.assertEqual(body["nearest"][0]["hospital"], "Riverside Trauma Centre")
+        self.assertIn("no free ambulances", body["nearest"][0]["why_not"])
