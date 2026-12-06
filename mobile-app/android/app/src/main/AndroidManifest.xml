@@ -5,7 +5,6 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
     <!-- Automatic emergency SMS + call to the contacts from the phone's SIM
          (DeviceSmsDispatcher). Not "required" so SIM-less devices still install. -->
     <uses-permission android:name="android.permission.SEND_SMS"/>

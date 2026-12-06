@@ -20,44 +20,44 @@ class PermissionsScreen extends StatefulWidget {
 class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindingObserver {
   final _states = <AppPermission, PermState>{};
 
-  static const _info = {
-    AppPermission.location: (
-      Icons.location_on_outlined,
-      'Location (while using)',
-      'Needed to send your position to your contacts after an accident.',
-      'Without it, contacts get the alert but no map link.',
+  /// Related permissions are asked together under one tile, so the user
+  /// sees 3 tiles on Android (Location, Notifications, SMS & calls) instead
+  /// of one per OS permission. A tile is hidden when none of its permissions
+  /// exist on this platform (Motion is iPhone only).
+  static const _groups = [
+    (
+      perms: [AppPermission.location, AppPermission.backgroundLocation],
+      icon: Icons.location_on_outlined,
+      title: 'Location',
+      why: 'Sends your position to your contacts after an accident and notices '
+          'you are driving with the screen off. Choose "Allow all the time".',
+      ifDenied: 'Without "all the time", start driving mode manually; '
+          'without location, alerts have no map link.',
     ),
-    AppPermission.backgroundLocation: (
-      Icons.my_location,
-      'Location — Allow all the time',
-      'Lets SafeDrive notice you are driving with the screen off.',
-      'Without it, start driving mode manually from the Home screen.',
+    (
+      perms: [AppPermission.notifications],
+      icon: Icons.notifications_active_outlined,
+      title: 'Notifications',
+      why: 'Shows the emergency countdown even if the app is in the background.',
+      ifDenied: 'Without it, the alarm only appears while the app is open.',
     ),
-    AppPermission.notifications: (
-      Icons.notifications_active_outlined,
-      'Notifications',
-      'Shows the emergency countdown even if the app is in the background.',
-      'Without it, the alarm only appears while the app is open.',
+    (
+      perms: [AppPermission.motion],
+      icon: Icons.vibration,
+      title: 'Motion & fitness',
+      why: 'Reads the motion sensors to detect an impact.',
+      ifDenied: 'Without it, crashes cannot be detected.',
     ),
-    AppPermission.motion: (
-      Icons.vibration,
-      'Motion & physical activity',
-      'iPhone: reads the motion sensors to detect an impact. Android: recognises that you are driving.',
-      'Without it, detection is limited — start driving mode manually.',
+    (
+      perms: [AppPermission.sms, AppPermission.phone],
+      icon: Icons.sos_outlined,
+      title: 'Emergency SMS & call',
+      why: 'After a crash, texts your location to your contacts and calls '
+          'the first one automatically.',
+      ifDenied: 'Without it, someone has to tap the SMS / call buttons on the '
+          'emergency screen.',
     ),
-    AppPermission.sms: (
-      Icons.sms_outlined,
-      'Send SMS',
-      'Texts your emergency contacts your location automatically after a crash.',
-      'Without it, someone has to tap the SMS button on the emergency screen.',
-    ),
-    AppPermission.phone: (
-      Icons.call_outlined,
-      'Phone calls',
-      'Calls your first emergency contact automatically after a crash.',
-      'Without it, someone has to tap the call button on the emergency screen.',
-    ),
-  };
+  ];
 
   PermissionService get _svc => context.read<AppServices>().permissions;
 
@@ -88,14 +88,24 @@ class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindi
     }
   }
 
-  Future<void> _ask(AppPermission p) async {
-    final current = _states[p];
-    if (current == PermState.permanentlyDenied) {
+  List<AppPermission> _applicable(List<AppPermission> perms) =>
+      [for (final p in perms) if (_states[p] != PermState.notApplicable) p];
+
+  static bool _isOk(PermState? s) => s == PermState.granted || s == PermState.limited;
+
+  Future<void> _ask(List<AppPermission> perms) async {
+    final todo = [for (final p in _applicable(perms)) if (!_isOk(_states[p])) p];
+    if (todo.any((p) => _states[p] == PermState.permanentlyDenied)) {
       await _svc.openSettings();
       return;
     }
-    final s = await _svc.request(p);
-    if (mounted) setState(() => _states[p] = s);
+    for (final p in todo) {
+      final s = await _svc.request(p);
+      if (!mounted) return;
+      setState(() => _states[p] = s);
+      // Location: no point asking "all the time" after "while using" was refused.
+      if (!_isOk(s) && p == AppPermission.location) break;
+    }
   }
 
   void _done() {
@@ -124,8 +134,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindi
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: 12),
-            for (final p in AppPermission.values)
-              if (_states[p] != PermState.notApplicable) _tile(p),
+            for (final g in _groups)
+              if (_applicable(g.perms).isNotEmpty) _tile(g),
             const SizedBox(height: 20),
             FilledButton(onPressed: _done, child: Text(widget.fromOnboarding ? 'Continue' : 'Done')),
           ],
@@ -134,10 +144,21 @@ class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindi
     );
   }
 
-  Widget _tile(AppPermission p) {
-    final (icon, title, why, ifDenied) = _info[p]!;
-    final s = _states[p];
-    final ok = s == PermState.granted || s == PermState.limited;
+  Widget _tile(
+    ({
+      List<AppPermission> perms,
+      IconData icon,
+      String title,
+      String why,
+      String ifDenied,
+    }) g,
+  ) {
+    final (:perms, :icon, :title, :why, :ifDenied) = g;
+    final states = [for (final p in perms) _states[p]];
+    final loading = states.contains(null);
+    final mine = _applicable(perms);
+    final ok = !loading && mine.every((p) => _isOk(_states[p]));
+    final blocked = mine.any((p) => _states[p] == PermState.permanentlyDenied);
     final text = Theme.of(context).textTheme;
     return Card(
       elevation: 0,
@@ -157,7 +178,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindi
                   Text(title, style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
                   Text(why, style: text.bodySmall),
-                  if (!ok && s != null) ...[
+                  if (!ok && !loading) ...[
                     const SizedBox(height: 4),
                     Text(ifDenied, style: text.bodySmall?.copyWith(color: AppColors.warn)),
                   ],
@@ -165,14 +186,14 @@ class _PermissionsScreenState extends State<PermissionsScreen> with WidgetsBindi
               ),
             ),
             const SizedBox(width: 8),
-            if (s == null)
+            if (loading)
               const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
             else if (ok)
               const Icon(Icons.check_circle, color: AppColors.ok)
             else
               TextButton(
-                onPressed: () => _ask(p),
-                child: Text(s == PermState.permanentlyDenied ? 'Settings' : 'Allow'),
+                onPressed: () => _ask(perms),
+                child: Text(blocked ? 'Settings' : 'Allow'),
               ),
           ],
         ),

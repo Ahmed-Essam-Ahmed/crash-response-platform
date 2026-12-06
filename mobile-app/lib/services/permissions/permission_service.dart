@@ -4,9 +4,9 @@
 //  • Location "Always" must be requested AFTER "While using" on Android 10+
 //    and iOS; the OS shows its own second prompt / settings page.
 //  • Notifications need a runtime prompt on Android 13+ and iOS.
-//  • iOS motion data (Core Motion) has its own prompt; Android needs no
-//    permission for accelerometer/gyroscope, but needs ACTIVITY_RECOGNITION for
-//    automatic driving detection (Activity Recognition API).
+//  • iOS motion data (Core Motion) has its own prompt. Android needs no
+//    permission for accelerometer/gyroscope, and driving is detected from
+//    the GPS speed, so Motion is not asked on Android.
 //  • SEND_SMS + CALL_PHONE (Android only) let the app text and call the
 //    emergency contacts automatically after a crash. iOS has no equivalent.
 
@@ -31,11 +31,9 @@ class PlatformPermissionService implements PermissionService {
         AppPermission.location => Permission.locationWhenInUse,
         AppPermission.backgroundLocation => Permission.locationAlways,
         AppPermission.notifications => Permission.notification,
-        // iOS: Core Motion prompt. Android: Activity Recognition (driving
-        // detection) — accelerometer/gyroscope themselves need no permission.
-        AppPermission.motion => defaultTargetPlatform == TargetPlatform.iOS
-            ? Permission.sensors
-            : Permission.activityRecognition,
+        // iOS: Core Motion prompt. Android: sensors need no permission.
+        AppPermission.motion =>
+          !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS ? Permission.sensors : null,
         AppPermission.sms => _android ? Permission.sms : null,
         AppPermission.phone => _android ? Permission.phone : null,
       };
