@@ -64,7 +64,7 @@ class EmergencyActiveScreen extends StatelessWidget {
                                 : state.contacts.isEmpty
                                     ? 'No emergency contacts are set. Call for help below.'
                                     : 'Tap "Send alert SMS" to alert your ${state.contacts.length} '
-                                        'contact(s). Automatic sending needs the backend (coming soon).',
+                                        'contact(s) — automatic SMS / call could not go out from this phone.',
                             style: text.bodyMedium,
                           ),
                         ),

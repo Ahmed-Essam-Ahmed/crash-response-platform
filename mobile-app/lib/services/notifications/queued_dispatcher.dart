@@ -41,7 +41,7 @@ class QueuedAlertDispatcher implements AlertDispatcher {
       composer: report.composer,
       details: [
         ...report.details,
-        'No connection — alert queued, it will be sent automatically when the network is back',
+        'Alert not delivered yet — queued, it will be retried automatically',
       ],
     );
   }

@@ -136,6 +136,18 @@ void main() {
     expect(s.isFinished, isFalse);
   });
 
+  test('status before acceptance names the hospital it was offered to', () {
+    final s = HospitalCaseStatus.fromJson({
+      'status': 'contacts_notified',
+      'accepted': false,
+      'offered_to': ['Riverside Trauma Centre'],
+    });
+    expect(s.offeredTo, ['Riverside Trauma Centre']);
+    expect(s.label, 'Received — waiting for the hospital to accept');
+    expect(HospitalCaseStatus.fromJson({'status': 'detected'}).label,
+        'Received — looking for an available hospital');
+  });
+
   test('cubit: dispatch reports the case and shows it on the active state', () async {
     Map<String, dynamic>? sent;
     final hospital = HospitalApiClient('http://h.test', 'k',

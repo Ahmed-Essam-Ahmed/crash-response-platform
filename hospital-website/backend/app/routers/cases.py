@@ -71,23 +71,58 @@ async def report_case(payload: CasePayload, db: Session = Depends(get_db)):
     return serializers.incident_to_dict(incident, include_events=False)
 
 
-@router.get("/{alert_id}/status", dependencies=[Depends(ingest_key)])
-def case_status(alert_id: str, db: Session = Depends(get_db)):
-    """What the phone shows the driver after reporting: has a hospital taken
-    the case, and how far is the ambulance. Compact on purpose — the app
-    already holds the patient data it sent."""
-    incident = db.query(models.Incident).filter(models.Incident.alert_id == alert_id).first()
-    if incident is None:
-        raise HTTPException(status_code=404, detail="unknown alert_id")
+def _offer_summary(offer) -> dict:
+    return {
+        "hospital": offer.hospital.name if offer.hospital else None,
+        "status": offer.status,
+        "stage": offer.stage,
+        "distance_m": round(offer.distance_m) if offer.distance_m is not None else None,
+        "offered_at": serializers._iso(offer.offered_at),
+        "expires_at": serializers._iso(offer.expires_at),
+    }
+
+
+def case_summary(incident) -> dict:
+    """Delivery receipt for one case: received, offered to whom, accepted by whom."""
     hospital = incident.hospital
+    offers = sorted(incident.offers, key=lambda o: (o.offered_at or incident.created_at, o.id))
     return {
         "alert_id": incident.alert_id,
+        "received_at": serializers._iso(incident.created_at),
+        "severity": incident.severity,
+        "destination": incident.destination,
+        "location": {"lat": incident.lat, "lon": incident.lon},
         "status": incident.status,
         "status_step": lifecycle.step_index(incident.status),
         "accepted": incident.hospital_id is not None,
         "hospital": None
         if hospital is None
         else {"name": hospital.name, "lat": hospital.lat, "lon": hospital.lon},
+        "offered_to": [o.hospital.name for o in offers if o.status == "pending" and o.hospital],
+        "offers": [_offer_summary(o) for o in offers],
         "eta_scene_seconds": incident.eta_scene_seconds,
         "updated_at": serializers._iso(incident.updated_at),
     }
+
+
+@router.get("/recent", dependencies=[Depends(ingest_key)])
+def recent_cases(limit: int = 10, db: Session = Depends(get_db)):
+    """Last cases received, newest first — lets the app team confirm delivery
+    and see which hospital each case was offered to, without a hospital login."""
+    rows = (
+        db.query(models.Incident)
+        .order_by(models.Incident.id.desc())
+        .limit(max(1, min(limit, 50)))
+        .all()
+    )
+    return [case_summary(i) for i in rows]
+
+
+@router.get("/{alert_id}/status", dependencies=[Depends(ingest_key)])
+def case_status(alert_id: str, db: Session = Depends(get_db)):
+    """What the phone shows the driver after reporting: which hospital the case
+    is offered to, whether one has taken it, and how far the ambulance is."""
+    incident = db.query(models.Incident).filter(models.Incident.alert_id == alert_id).first()
+    if incident is None:
+        raise HTTPException(status_code=404, detail="unknown alert_id")
+    return case_summary(incident)

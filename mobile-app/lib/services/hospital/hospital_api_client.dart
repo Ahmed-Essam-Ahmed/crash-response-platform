@@ -36,6 +36,7 @@ class HospitalCaseStatus extends Equatable {
     required this.accepted,
     this.hospitalName,
     this.etaSceneSeconds,
+    this.offeredTo = const [],
   });
 
   factory HospitalCaseStatus.fromJson(Map<String, dynamic> j) => HospitalCaseStatus(
@@ -43,6 +44,9 @@ class HospitalCaseStatus extends Equatable {
         accepted: j['accepted'] as bool? ?? false,
         hospitalName: (j['hospital'] as Map<String, dynamic>?)?['name'] as String?,
         etaSceneSeconds: (j['eta_scene_seconds'] as num?)?.toInt(),
+        offeredTo: [
+          for (final h in (j['offered_to'] as List<dynamic>? ?? const [])) '$h',
+        ],
       );
 
   final String status;
@@ -50,11 +54,16 @@ class HospitalCaseStatus extends Equatable {
   final String? hospitalName;
   final int? etaSceneSeconds;
 
+  /// Hospitals the case is waiting on right now (pending offers).
+  final List<String> offeredTo;
+
   bool get isFinished => status == 'closed' || status == 'cancelled';
 
   /// One line for the driver.
   String get label => switch (status) {
-        'detected' || 'contacts_notified' => 'Waiting for a hospital to accept',
+        'detected' || 'contacts_notified' => offeredTo.isEmpty
+            ? 'Received — looking for an available hospital'
+            : 'Received — waiting for the hospital to accept',
         'ambulance_assigned' => 'Ambulance assigned',
         'en_route_to_scene' => 'Ambulance on the way',
         'on_scene' => 'Ambulance has arrived',
@@ -66,7 +75,7 @@ class HospitalCaseStatus extends Equatable {
       };
 
   @override
-  List<Object?> get props => [status, accepted, hospitalName, etaSceneSeconds];
+  List<Object?> get props => [status, accepted, hospitalName, etaSceneSeconds, offeredTo];
 }
 
 /// Builds the POST /cases body. Pure — unit-tested.

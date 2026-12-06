@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import uuid
 from datetime import datetime
 
@@ -7,6 +8,10 @@ from .. import models, serializers
 from ..domain import lifecycle, triage
 from ..realtime import realtime
 from . import dispatch, offers, routing
+
+# Shows in the uvicorn terminal, so whoever runs the website can see each
+# case arrive and where it went without opening the console.
+log = logging.getLogger("uvicorn.error")
 
 PATIENT_FIELDS = ("full_name", "age", "blood_type", "gender", "conditions", "medications", "allergies", "notes")
 
@@ -111,6 +116,19 @@ async def create_case(db, payload: dict) -> models.Incident:
 
     created = offers.open_case(db, incident)
     db.refresh(incident)
+    if created:
+        log.info(
+            "CASE RECEIVED %s severity=%.1f (%s) at %.5f,%.5f -> offered to %s",
+            incident.alert_id, severity, destination.value, incident.lat, incident.lon,
+            ", ".join(o.hospital.name for o in created),
+        )
+    else:
+        log.warning(
+            "CASE RECEIVED %s severity=%.1f (%s) at %.5f,%.5f -> NO ELIGIBLE HOSPITAL "
+            "(needs trauma level for %s, a free bed and a free ambulance)",
+            incident.alert_id, severity, destination.value, incident.lat, incident.lon,
+            destination.value,
+        )
 
     await realtime.broadcast_all({
         "type": "case_opened",
@@ -151,6 +169,7 @@ async def accept_case(db, incident, hospital, user):
         lifecycle.Status.AMBULANCE_ASSIGNED,
         note=f"accepted by {hospital.name}",
     )
+    log.info("CASE ACCEPTED %s by %s", incident.alert_id, hospital.name)
     dispatch.sync_availability(db, hospital)
     return incident
 

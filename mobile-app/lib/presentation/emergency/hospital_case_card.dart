@@ -112,13 +112,16 @@ class _HospitalCaseCardState extends State<HospitalCaseCard> {
 
   (IconData, Color, String, String?) _sentLine() {
     final s = _status;
+    final ref = widget.result.alertId == null ? '' : 'Case ${widget.result.alertId}';
     if (s == null) {
-      return (Icons.local_hospital, AppColors.ok, 'Case sent to hospitals', 'Waiting for a hospital to accept');
+      return (Icons.local_hospital, AppColors.ok, 'Case sent to hospitals', ref.isEmpty ? null : ref);
     }
     final eta = s.etaSceneSeconds;
     final sub = [
       if (s.hospitalName != null) s.hospitalName!,
+      if (s.hospitalName == null && s.offeredTo.isNotEmpty) 'Offered to ${s.offeredTo.join(', ')}',
       if (eta != null && !s.isFinished) 'ETA ~${(eta / 60).ceil()} min',
+      if (ref.isNotEmpty) ref,
     ].join(' · ');
     final color = s.status == 'cancelled' ? AppColors.danger : AppColors.ok;
     return (Icons.local_hospital, color, s.label, sub.isEmpty ? null : sub);

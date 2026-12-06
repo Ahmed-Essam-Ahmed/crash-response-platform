@@ -13,7 +13,7 @@ from app import models
 from app.config import INGEST_API_KEY
 from app.db import get_db
 from app.routers import cases
-from app.services import intake
+from app.services import dispatch, intake
 
 KEY = {"X-Ingest-Key": INGEST_API_KEY}
 
@@ -55,3 +55,30 @@ class CaseStatusTest(unittest.TestCase):
         self.assertEqual(
             cases.PatientPayload(sex="male").model_dump(exclude_none=True), {"sex": "male"}
         )
+
+    def _riverside(self):
+        h = models.Hospital(code="riverside", name="Riverside Trauma Centre", lat=30.0480,
+                            lon=31.2320, trauma_level=3, beds_total=4, ambulances_total=2)
+        self.db.add(h)
+        self.db.commit()
+        dispatch.resize_fleet(self.db, h, 2)
+        dispatch.set_availability(self.db, h, 2)
+        self.db.commit()
+        return h
+
+    def test_status_says_who_the_case_was_offered_to(self):
+        self._riverside()
+        incident = self._case(location={"lat": 30.0482, "lon": 31.2322}, severity=9)
+        body = self.client.get(f"/cases/{incident.alert_id}/status", headers=KEY).json()
+        self.assertEqual(body["offered_to"], ["Riverside Trauma Centre"])
+        self.assertEqual(body["offers"][0]["status"], "pending")
+        self.assertEqual(body["destination"], "trauma_centre")
+        self.assertIsNotNone(body["received_at"])
+
+    def test_recent_lists_newest_first_and_needs_the_key(self):
+        first = self._case()
+        second = self._case()
+        self.assertEqual(self.client.get("/cases/recent").status_code, 401)
+        rows = self.client.get("/cases/recent?limit=5", headers=KEY).json()
+        self.assertEqual([r["alert_id"] for r in rows], [second.alert_id, first.alert_id])
+        self.assertEqual(rows[0]["offered_to"], [])  # no hospitals seeded
