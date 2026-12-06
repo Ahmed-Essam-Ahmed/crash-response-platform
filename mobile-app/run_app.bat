@@ -1,10 +1,14 @@
 @echo off
-REM Starts the Pixel_6_Pro emulator if it is not running, then builds and
-REM runs SafeDrive on it (keys from secrets.json, e.g. the Telegram bot).
+REM Starts an emulator if none is running, then builds and runs SafeDrive on
+REM it (keys from secrets.json, e.g. the Telegram bot).
+REM Uses the light SafeDrive_Light emulator (Pixel 4a) when it exists - the
+REM Pixel 6 Pro screen is too heavy for a laptop GPU - else Pixel_6_Pro.
 cd /d "%~dp0"
 set ADB="%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"
 set EMU="%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe"
 set AVD=Pixel_6_Pro
+%EMU% -list-avds 2>nul | find "SafeDrive_Light" >nul
+if not errorlevel 1 set AVD=SafeDrive_Light
 
 %ADB% start-server >nul 2>&1
 %ADB% -s emulator-5554 get-state >nul 2>&1
