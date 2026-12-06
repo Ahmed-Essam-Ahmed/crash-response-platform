@@ -274,7 +274,7 @@ class EmergencyCubit extends Cubit<EmergencyState> implements EmergencyControlle
     final hospitalFuture = _reportToHospital(r, loc, contacts);
     final message = EmergencyMessage.build(
       severity: _activeSeverity,
-      lastSpeedKmh: loc?.speedKmh ?? r.features.speedAfter,
+      speedBeforeKmh: r.features.speedBefore,
       location: loc,
     );
     DispatchReport report;

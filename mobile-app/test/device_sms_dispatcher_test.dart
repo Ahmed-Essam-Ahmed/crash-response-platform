@@ -162,6 +162,23 @@ void main() {
     });
   });
 
+  group('EmergencyMessage', () {
+    test('reports the speed BEFORE the crash, not the ~0 after it', () {
+      final m = EmergencyMessage.build(
+        severity: null,
+        speedBeforeKmh: 72.4,
+        location: null,
+      );
+      expect(m, contains('Speed before the crash: 72 km/h'));
+      expect(m, contains('Location: Unavailable'));
+    });
+
+    test('no GPS speed → Unknown, not 0', () {
+      final m = EmergencyMessage.build(severity: null, speedBeforeKmh: 0, location: null);
+      expect(m, contains('Speed before the crash: Unknown'));
+    });
+  });
+
   group('combining channels', () {
     test('Composite runs every channel and merges the reports', () async {
       final telegram = FixedDispatcher(const DispatchReport(

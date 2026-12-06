@@ -65,15 +65,18 @@ class LocalOnlyAlertDispatcher implements AlertDispatcher {
 class EmergencyMessage {
   static String build({
     required Severity? severity,
-    required double lastSpeedKmh,
+    required double speedBeforeKmh,
     required GeoLocation? location,
   }) {
     final level = (severity?.level ?? SeverityLevel.high).name.toUpperCase();
     final loc = location == null ? 'Unavailable' : location.mapsUrl;
+    // The speed just BEFORE the impact tells contacts how bad it was; the
+    // speed after is ~0 (the car has stopped), so it says nothing.
+    final speed = speedBeforeKmh > 0 ? '${speedBeforeKmh.round()} km/h' : 'Unknown';
     return 'SafeDrive Emergency Alert\n'
         'A possible severe vehicle accident has been detected.\n'
         'Severity: $level\n'
-        'Last known speed: ${lastSpeedKmh.round()} km/h\n'
+        'Speed before the crash: $speed\n'
         'Location: $loc\n'
         'Please contact the driver immediately.';
   }

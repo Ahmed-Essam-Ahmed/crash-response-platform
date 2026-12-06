@@ -19,7 +19,8 @@ void main() {
 
   setUp(() {
     gps = StreamController<SpeedFix>();
-    detector = AutoDrivingDetector(fixSource: () => gps.stream, probeGyroscope: false);
+    detector =
+        AutoDrivingDetector(fixSource: () => gps.stream, probeGyroscope: false);
   });
 
   tearDown(() async {
@@ -27,7 +28,8 @@ void main() {
     await gps.close();
   });
 
-  test('sustained speed above 20 km/h for 30 s auto-starts a session', () async {
+  test('sustained speed above 20 km/h for 30 s auto-starts a session',
+      () async {
     for (var s = 0; s <= 25; s += 5) {
       await fix(40, s);
     }
@@ -65,5 +67,31 @@ void main() {
     expect(detector.current.autoDetected, isFalse);
     await detector.stopManual();
     expect(detector.current.status, DrivingStatus.idle);
+  });
+
+  test('a GPS stream that never emits is restarted (Android plugin race)',
+      () async {
+    var subscriptions = 0;
+    final live = StreamController<SpeedFix>();
+    final silent = StreamController<SpeedFix>(); // never emits, never closes
+    final d = AutoDrivingDetector(
+      fixSource: () {
+        subscriptions++;
+        // 1st: silent forever, like geolocator before its service is bound.
+        return subscriptions == 1 ? silent.stream : live.stream;
+      },
+      noFixTimeout: const Duration(milliseconds: 50),
+      probeGyroscope: false,
+    );
+    expect(d.current.sensors.gps, isFalse);
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    expect(subscriptions, 2);
+    live.add((speedKmh: 30, at: t0));
+    await Future<void>.delayed(Duration.zero);
+    expect(d.current.sensors.gps, isTrue);
+    expect(d.current.speedKmh, 30);
+    d.dispose();
+    await live.close();
+    await silent.close();
   });
 }
