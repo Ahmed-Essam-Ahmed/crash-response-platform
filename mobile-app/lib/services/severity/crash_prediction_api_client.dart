@@ -77,7 +77,9 @@ Map<String, Object> buildPredictRequest(
 }
 
 class CrashPredictionApiClient implements SeverityModelClient {
-  CrashPredictionApiClient(String baseUrl, {http.Client? client})
+  /// [source] tags requests for the AI server's decision log (X-Source
+  /// header, e.g. "demo" for the demo pre-check); null = logged as "app".
+  CrashPredictionApiClient(String baseUrl, {http.Client? client, this.source})
       : _endpoint = Uri.parse('${baseUrl.replaceAll(RegExp(r'/+$'), '')}/predict'),
         _client = client ?? http.Client();
 
@@ -86,13 +88,31 @@ class CrashPredictionApiClient implements SeverityModelClient {
 
   final Uri _endpoint;
   final http.Client _client;
+  final String? source;
 
   @override
   Future<Severity> getSeverity(FeatureVector f, {SensorWindow? window}) async {
     if (window == null) throw StateError('AI model needs the raw sensor window');
+    final (isCrash, score) = await _predict(window);
+    // V1 is binary (crash / no crash) — a confirmed crash escalates.
+    return Severity(
+      level: isCrash ? SeverityLevel.high : SeverityLevel.low,
+      score: score,
+      isCrash: isCrash,
+      crashProbability: score,
+    );
+  }
+
+  /// Just the verdict (demo pre-check). Throws on any error.
+  Future<bool> isCrash(SensorWindow window) async => (await _predict(window)).$1;
+
+  Future<(bool, double)> _predict(SensorWindow window) async {
     final res = await _client.post(
       _endpoint,
-      headers: const {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        if (source != null) 'X-Source': source!,
+      },
       body: jsonEncode(buildPredictRequest(window)),
     );
     if (res.statusCode != 200) {
@@ -101,12 +121,6 @@ class CrashPredictionApiClient implements SeverityModelClient {
     final body = jsonDecode(res.body) as Map<String, dynamic>;
     final score = (body['crash_score'] as num).toDouble();
     final isCrash = body['is_crash'] as bool? ?? body['prediction'] == 'crash';
-    // V1 is binary (crash / no crash) — a confirmed crash escalates.
-    return Severity(
-      level: isCrash ? SeverityLevel.high : SeverityLevel.low,
-      score: score,
-      isCrash: isCrash,
-      crashProbability: score,
-    );
+    return (isCrash, score);
   }
 }

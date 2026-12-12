@@ -87,7 +87,7 @@ class _HospitalCaseCardState extends State<HospitalCaseCard> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(kRadius),
       ),
       child: Row(
         children: [

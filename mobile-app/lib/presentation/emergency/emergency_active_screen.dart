@@ -7,6 +7,7 @@ import '../../services/hospital/hospital_api_client.dart';
 import '../../services/notifications/alert_dispatcher.dart';
 import '../theme.dart';
 import '../widgets/event_map.dart';
+import 'demo_banner.dart';
 import 'hospital_case_card.dart';
 
 /// After timeout: one-tap call / SMS / share (FR-11, FR-12).
@@ -45,11 +46,12 @@ class EmergencyActiveScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
+                  const DemoBanner(),
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: (auto ? AppColors.ok : AppColors.warn).withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(kRadius),
                     ),
                     child: Row(
                       children: [
@@ -99,7 +101,7 @@ class EmergencyActiveScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   if (loc != null) ...[
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(kRadius),
                       child: SizedBox(height: 180, child: EventMap(location: loc)),
                     ),
                     const SizedBox(height: 6),

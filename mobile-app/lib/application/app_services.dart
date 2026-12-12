@@ -5,14 +5,15 @@
 import 'package:flutter/foundation.dart';
 
 import '../domain/domain.dart';
+import '../services/demo/demo_scenario_client.dart';
 import '../services/driving/auto_driving_detector.dart';
 import '../services/hospital/hospital_api_client.dart';
-import '../services/notifications/crash_alert_notifier.dart';
 import '../services/location/location_provider.dart';
 import '../services/mocks/mock_driving_detector.dart';
 import '../services/mocks/mock_severity_client.dart';
 import '../services/notifications/alert_dispatcher.dart';
 import '../services/notifications/composite_dispatcher.dart';
+import '../services/notifications/crash_alert_notifier.dart';
 import '../services/notifications/device_sms_dispatcher.dart';
 import '../services/notifications/queued_dispatcher.dart';
 import '../services/notifications/telegram_dispatcher.dart';
@@ -29,6 +30,9 @@ import '../services/storage/settings_repository.dart';
 import '../services/storage/sql_event_store.dart';
 import 'background/server_warmup.dart';
 import 'background/session_recorder.dart';
+import 'demo/demo_crash_generator.dart';
+import 'demo/demo_crash_runner.dart';
+import 'demo/demo_override.dart';
 import 'detection/sensor_fusion_engine.dart';
 import 'test_mode/scenario_runner.dart';
 
@@ -49,6 +53,8 @@ class AppServices {
     this.hospital,
     this.crashAlert = const NoopCrashAlertNotifier(),
     this.sessions,
+    this.demo,
+    this.demoOverride,
     this.onInit,
     this.onDispose,
   });
@@ -59,7 +65,11 @@ class AppServices {
     if (kIsWeb) return AppServices.mock();
     final db = SafeDriveDb.open();
     final detector = AutoDrivingDetector(); // Ahmed: real GPS auto start/stop
-    final loc = GeolocatorLocationProvider();
+    // Demo builds (DEMO_MODE=true): a demo crash swaps in the seeded driver's
+    // location, profile and contacts for that one emergency only.
+    final override = demoModeEnabled ? DemoOverride() : null;
+    final LocationProvider gps = GeolocatorLocationProvider();
+    final loc = override == null ? gps : DemoAwareLocationProvider(gps, override);
     final engine = SensorFusionEngine(
       driving: detector,
       onReplaySpeed: detector.overrideSpeed,
@@ -69,6 +79,10 @@ class AppServices {
     final settings = SqlSettingsRepository(db);
     final contacts = SecureContactsRepository(PlatformSecretStore());
     final medical = SecureMedicalProfileRepository(PlatformSecretStore());
+    final ContactsRepository contactsView =
+        override == null ? contacts : DemoAwareContactsRepository(contacts, override);
+    final MedicalProfileRepository medicalView =
+        override == null ? medical : DemoAwareMedicalProfileRepository(medical, override);
     // Hospital platform (POST /cases) via --dart-define=HOSPITAL_API_URL / _INGEST_KEY.
     final hospital = HospitalApiClient.isConfigured
         ? HospitalApiClient(HospitalApiClient.configuredUrl, HospitalApiClient.configuredKey)
@@ -80,6 +94,9 @@ class AppServices {
     final queued = QueuedAlertDispatcher(_pickDispatcher(), db);
     final sync = SyncService(retry: [queued.flush, store.syncPending]);
     SessionRecorder? recorder;
+    final demo = override != null && HospitalApiClient.isConfigured
+        ? _demoRunner(engine, override)
+        : null;
 
     return AppServices(
       drivingDetector: detector,
@@ -94,13 +111,15 @@ class AppServices {
               : MockSeverityModelClient(),
       events: store,
       sessions: store,
-      contacts: contacts,
+      contacts: contactsView,
       settings: settings,
       location: loc,
       dispatcher: queued,
       permissions: PlatformPermissionService(),
-      medical: medical,
+      medical: medicalView,
       hospital: hospital,
+      demo: demo,
+      demoOverride: override,
       crashAlert: kIsWeb ? const NoopCrashAlertNotifier() : LocalCrashAlertNotifier(),
       onInit: () async {
         await settings.load();
@@ -110,6 +129,7 @@ class AppServices {
         sync.start();
       },
       onDispose: () {
+        override?.dispose();
         warmup.dispose();
         medical.dispose();
         sync.dispose();
@@ -167,6 +187,37 @@ class AppServices {
     );
   }
 
+  /// "Simulate crash": website scenario → AI-checked recording → replay.
+  static DemoCrashRunner _demoRunner(SensorFusionEngine engine, DemoOverride override) {
+    final ai = CrashPredictionApiClient.isConfigured
+        ? CrashPredictionApiClient(CrashPredictionApiClient.configuredUrl, source: 'demo')
+        : null;
+    return DemoCrashRunner(
+      fetch: DemoScenarioClient(
+        baseUrl: HospitalApiClient.configuredUrl,
+        ingestKey: HospitalApiClient.configuredKey,
+      ).fetch,
+      generator: DemoCrashGenerator(
+        aiCheck: ai == null
+            ? null
+            : (samples) async {
+                try {
+                  return await ai.isCrash(SensorWindow(
+                    id: 'demo-check',
+                    eventTime: samples.first.timestamp.add(Duration(
+                        milliseconds: (DemoCrashGenerator.eventAtSec * 1000).round())),
+                    samples: samples,
+                  ));
+                } catch (_) {
+                  return null; // AI down: the replay still goes through the app's own check
+                }
+              },
+      ),
+      replay: (samples) => engine.runSamples(samples),
+      override: override,
+    );
+  }
+
   /// Automatic alert channels (keys from secrets.json, see README):
   ///   Telegram bot (free)                        ─┐ run together
   ///   SIM SMS + call (free, Android) → Twilio    ─┘ (Twilio only if SIM fails)
@@ -204,6 +255,10 @@ class AppServices {
 
   /// Hospital platform client; null when HOSPITAL_API_URL is not set.
   final HospitalApiClient? hospital;
+
+  /// Demo builds only (DEMO_MODE=true + hospital URL set); null otherwise.
+  final DemoCrashRunner? demo;
+  final DemoOverride? demoOverride;
 
   /// Wakes the phone over the lock screen when a crash countdown starts.
   final CrashAlertNotifier crashAlert;

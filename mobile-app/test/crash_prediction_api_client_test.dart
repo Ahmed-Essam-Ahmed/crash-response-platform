@@ -93,4 +93,25 @@ void main() {
     expect(() => client.getSeverity(_f, window: _window()), throwsStateError);
     expect(() => client.getSeverity(_f), throwsStateError);
   });
+
+  test('demo pre-check: isCrash() tags the request X-Source: demo for the AI log', () async {
+    late http.Request seen;
+    final client = CrashPredictionApiClient('http://ai.test', source: 'demo',
+        client: MockClient((req) async {
+      seen = req;
+      return http.Response('{"prediction":"crash","is_crash":true,"crash_score":0.7}', 200);
+    }));
+    expect(await client.isCrash(_window()), isTrue);
+    expect(seen.headers['X-Source'], 'demo');
+  });
+
+  test('the app\'s own requests carry no X-Source (logged as "app")', () async {
+    late http.Request seen;
+    final client = CrashPredictionApiClient('http://ai.test', client: MockClient((req) async {
+      seen = req;
+      return http.Response('{"prediction":"no_crash","is_crash":false,"crash_score":0.1}', 200);
+    }));
+    await client.getSeverity(_f, window: _window());
+    expect(seen.headers.containsKey('X-Source'), isFalse);
+  });
 }

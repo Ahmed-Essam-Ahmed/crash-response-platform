@@ -47,7 +47,7 @@ class _TripsSummary extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(kRadius),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,

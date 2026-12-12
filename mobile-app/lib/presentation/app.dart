@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../application/app_services.dart';
-import '../application/emergency/emergency_cubit.dart';
 import '../application/emergency/crash_alert_sync.dart';
+import '../application/emergency/emergency_cubit.dart';
 import 'contacts/contacts_cubit.dart';
 import 'contacts/contacts_screen.dart';
 import 'data_logger/data_logger_screen.dart';
@@ -100,18 +100,22 @@ class _SafeDriveAppState extends State<SafeDriveApp> {
           BlocProvider(create: (_) => ContactsCubit(s.contacts)),
           BlocProvider(
             lazy: false,
-            create: (_) => EmergencyCubit(
-              engine: s.detectionEngine,
-              severityModel: s.severityModel,
-              events: s.events,
-              contacts: s.contacts,
-              settings: s.settings,
-              location: s.location,
-              dispatcher: s.dispatcher,
-              driving: s.drivingDetector,
-              hospital: s.hospital,
-              medical: s.medical,
-            ),
+            create: (_) {
+              final cubit = EmergencyCubit(
+                engine: s.detectionEngine,
+                severityModel: s.severityModel,
+                events: s.events,
+                contacts: s.contacts,
+                settings: s.settings,
+                location: s.location,
+                dispatcher: s.dispatcher,
+                driving: s.drivingDetector,
+                hospital: s.hospital,
+                medical: s.medical,
+              );
+              s.demoOverride?.bindTo(cubit.stream); // demo driver ends with the emergency
+              return cubit;
+            },
           ),
         ],
         child: BlocListener<EmergencyCubit, EmergencyState>(

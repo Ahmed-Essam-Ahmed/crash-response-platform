@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../application/app_services.dart';
 import '../../domain/domain.dart';
 import '../../services/storage/settings_repository.dart';
 import '../app.dart';
 import '../contacts/contacts_cubit.dart';
 import '../driving/driving_cubit.dart';
 import '../settings/settings_cubit.dart';
+import '../theme.dart';
+import '../widgets/logo.dart';
 import '../widgets/status_row.dart';
+import 'demo_crash_button.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -29,7 +33,15 @@ class HomeScreen extends StatelessWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('SafeDrive', style: text.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+          titleSpacing: 20,
+          title: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const LogoMark(size: 30),
+              const SizedBox(width: 10),
+              Text('SafeDrive', style: text.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+            ],
+          ),
           actions: [
             IconButton(
               tooltip: 'Settings',
@@ -44,21 +56,26 @@ class HomeScreen extends StatelessWidget {
             children: [
               const _StatusCard(),
               const SizedBox(height: 16),
+              if (DemoCrashButton.enabled && context.read<AppServices>().demo != null) ...[
+                DemoCrashButton(onRun: context.read<AppServices>().demo!.run),
+                const SizedBox(height: 16),
+              ],
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: scheme.secondaryContainer.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(14),
+                  color: scheme.surface,
+                  border: Border.all(color: scheme.outline),
+                  borderRadius: BorderRadius.circular(kRadius),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.auto_mode, color: scheme.onSecondaryContainer),
+                    const Icon(Icons.auto_mode, color: AppColors.brand),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'Driving starts automatically when you are moving '
                         'faster than about 20 km/h. You don\'t need to press anything.',
-                        style: text.bodyMedium?.copyWith(color: scheme.onSecondaryContainer),
+                        style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                       ),
                     ),
                   ],
@@ -116,15 +133,13 @@ class _StatusCard extends StatelessWidget {
     };
 
     return Card(
-      elevation: 0,
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('System status', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            Text('System status', style: text.titleLarge),
             const SizedBox(height: 4),
             StatusRow(
               icon: ready ? Icons.verified_user_outlined : Icons.error_outline,

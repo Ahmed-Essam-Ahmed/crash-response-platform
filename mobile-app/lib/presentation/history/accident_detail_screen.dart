@@ -99,7 +99,7 @@ class _Body extends StatelessWidget {
         if (e.location != null) ...[
           const SizedBox(height: 16),
           ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(kRadius),
             child: SizedBox(height: 180, child: EventMap(location: e.location!)),
           ),
         ],

@@ -157,12 +157,41 @@ class SensorFusionEngine implements DetectionEngine, ScenarioRunner, DetectionMo
 
   @override
   Future<void> run(Scenario scenario) async {
+    final start = DateTime.now();
+    final samples = ScenarioGenerator.generate(scenario, start: start, seed: start.millisecond + 1);
+    await _replay(samples, label: scenario.label, scenario: scenario);
+  }
+
+  /// Demo mode: replays a ready-made recording (re-timed to "now") through
+  /// the same detector.
+  Future<void> runSamples(List<SensorSample> recording, {String label = 'Demo crash'}) async {
+    if (recording.isEmpty) return;
+    final shift = DateTime.now().difference(recording.first.timestamp);
+    final samples = [
+      for (final s in recording)
+        SensorSample(
+          timestamp: s.timestamp.add(shift),
+          ax: s.ax,
+          ay: s.ay,
+          az: s.az,
+          gx: s.gx,
+          gy: s.gy,
+          gz: s.gz,
+          speedKmh: s.speedKmh,
+          latitude: s.latitude,
+          longitude: s.longitude,
+          orientation: s.orientation,
+        ),
+    ];
+    await _replay(samples, label: label);
+  }
+
+  Future<void> _replay(List<SensorSample> samples, {required String label, Scenario? scenario}) async {
     if (_replaying) return;
     _replaying = true;
     _detector.reset();
-    final start = DateTime.now();
-    final samples = ScenarioGenerator.generate(scenario, start: start, seed: start.millisecond + 1);
-    _setStatus(EngineStatus(EnginePhase.replaying, 'Replaying "${scenario.label}" sensor data',
+    final start = samples.first.timestamp;
+    _setStatus(EngineStatus(EnginePhase.replaying, 'Replaying "$label" sensor data',
         scenario: scenario));
 
     Decision? decision;

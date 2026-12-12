@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../application/app_services.dart';
 import '../app.dart';
+import '../theme.dart';
+import '../widgets/logo.dart';
 import 'splash_cubit.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -24,29 +26,28 @@ class SplashScreen extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          final scheme = Theme.of(context).colorScheme;
           final text = Theme.of(context).textTheme;
           return Scaffold(
-            backgroundColor: scheme.primary,
+            backgroundColor: AppColors.ink,
             body: SafeArea(
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.shield_outlined, size: 84, color: scheme.onPrimary),
+                    const LogoMark(size: 96),
                     const SizedBox(height: 20),
                     Text(
                       'SafeDrive',
                       style: text.displaySmall?.copyWith(
-                        color: scheme.onPrimary,
-                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       'Intelligent Vehicle Safety System',
                       style: text.titleMedium?.copyWith(
-                        color: scheme.onPrimary.withValues(alpha: 0.85),
+                        color: Colors.white.withValues(alpha: 0.75),
                       ),
                     ),
                     const SizedBox(height: 40),
@@ -56,12 +57,12 @@ class SplashScreen extends StatelessWidget {
                         child: const Text('Could not start — retry'),
                       )
                     else
-                      SizedBox(
+                      const SizedBox(
                         width: 26,
                         height: 26,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          color: scheme.onPrimary,
+                          color: AppColors.brand,
                         ),
                       ),
                   ],

@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../application/emergency/emergency_cubit.dart';
 import '../../domain/domain.dart';
 import '../../services/notifications/alarm_player.dart';
+import '../theme.dart';
+import 'demo_banner.dart';
 
 /// Full-screen, loud, one huge button (FR-09, FR-10).
 class CountdownScreen extends StatefulWidget {
@@ -30,7 +32,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const red = Color(0xFFB3261E);
+    const red = AppColors.brand;
     final text = Theme.of(context).textTheme;
     return PopScope(
       canPop: false,
@@ -51,6 +53,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const DemoBanner(),
                     const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 48),
                     const SizedBox(height: 8),
                     Text(
@@ -111,7 +114,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
                         style: FilledButton.styleFrom(
                           backgroundColor: Colors.white,
                           foregroundColor: red,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(kRadius)),
                           textStyle: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900),
                         ),
                         onPressed: () => context.read<EmergencyCubit>().cancel(),
