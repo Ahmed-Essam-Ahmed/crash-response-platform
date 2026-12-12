@@ -17,6 +17,7 @@ import {
 import { Button } from './Button';
 import { AuroraBackground } from './AuroraBackground';
 import type { GeoResult } from '../types';
+import { ControlRoomEntry } from './control/ControlRoom';
 
 const PlatformAdmin = lazy(() => import('./PlatformAdmin').then((module) => ({ default: module.PlatformAdmin })));
 
@@ -1059,6 +1060,8 @@ export function AuthScreen() {
             ) : (
               <PlatformSignIn onAccess={setPlatformKey} />
             )}
+
+            {!secondary && <ControlRoomEntry />}
 
             {!secondary && (
               <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-4 text-xs text-muted">

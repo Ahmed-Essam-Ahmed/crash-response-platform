@@ -11,6 +11,21 @@ interface AuthValue {
   acceptInvitation: (token: string, password: string, fullName?: string) => Promise<void>;
   signOut: () => Promise<void>;
   updateHospital: (hospital: Hospital) => void;
+  /** Demo control room: sign into one hospital's console, keeping a way back. */
+  openAsHospital: (code: string) => Promise<void>;
+  backToControl: () => Promise<void>;
+  /** True while a hospital console was opened from the demo control room. */
+  fromControl: boolean;
+}
+
+const CONTROL_KEY = 'control-session';
+
+function readControlToken(): string | null {
+  try {
+    return sessionStorage.getItem(CONTROL_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export interface JoinHospitalPayload {
@@ -34,11 +49,15 @@ const AuthContext = createContext<AuthValue>({
   acceptInvitation: async () => undefined,
   signOut: async () => undefined,
   updateHospital: () => undefined,
+  openAsHospital: async () => undefined,
+  backToControl: async () => undefined,
+  fromControl: false,
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
+  const [fromControl, setFromControl] = useState(() => readControlToken() !== null);
 
   useEffect(() => {
     const onExpired = () => {
@@ -110,6 +129,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [adopt],
   );
 
+  const openAsHospital = useCallback(
+    async (code: string) => {
+      const controlToken = api.getToken();
+      const next = await api.demoOpen(code);
+      try {
+        if (controlToken) sessionStorage.setItem(CONTROL_KEY, controlToken);
+      } catch {
+        void 0;
+      }
+      setFromControl(true);
+      adopt(next);
+    },
+    [adopt],
+  );
+
+  const backToControl = useCallback(async () => {
+    const controlToken = readControlToken();
+    try {
+      sessionStorage.removeItem(CONTROL_KEY);
+    } catch {
+      void 0;
+    }
+    setFromControl(false);
+    if (!controlToken) return;
+    api.setToken(controlToken);
+    try {
+      const me = await api.fetchMe();
+      setSession({ token: controlToken, expires_at: '', ...me });
+    } catch {
+      api.setToken(null);
+      setSession(null);
+    }
+  }, []);
+
   const signOut = useCallback(async () => {
     try {
       await api.logout();
@@ -118,6 +171,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     api.setToken(null);
     setSession(null);
+    try {
+      sessionStorage.removeItem(CONTROL_KEY);
+    } catch {
+      void 0;
+    }
+    setFromControl(false);
   }, []);
 
   const updateHospital = useCallback((hospital: Hospital) => {
@@ -133,8 +192,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       acceptInvitation,
       signOut,
       updateHospital,
+      openAsHospital,
+      backToControl,
+      fromControl,
     }),
-    [session, ready, signIn, joinHospital, acceptInvitation, signOut, updateHospital],
+    [session, ready, signIn, joinHospital, acceptInvitation, signOut, updateHospital, openAsHospital, backToControl, fromControl],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -367,3 +367,34 @@ export const patchBeds = (body: { beds_total: number }, adminPassword: string) =
 export function streamUrl() {
   return `${WS_BASE}/me/stream?token=${encodeURIComponent(token ?? '')}`;
 }
+
+// ---- Demo control room (backend started with DEMO_MODE=on) ----------------
+
+export interface DemoHospital {
+  code: string;
+  name: string;
+  governorate: string;
+  trauma_level: number;
+  lat: number;
+  lon: number;
+  active_cases: number;
+  pending_offers: number;
+}
+
+/** Resolves to the control-room email when the backend runs in demo mode, else null. */
+export async function demoStatus(): Promise<string | null> {
+  try {
+    const r = await request<{ demo: boolean; control_email: string }>('/demo/status');
+    return r.demo ? r.control_email : null;
+  } catch {
+    return null;
+  }
+}
+
+export const DEMO_CONTROL_PASSWORD = 'control123';
+
+export const demoHospitals = () => request<DemoHospital[]>('/demo/control/hospitals');
+
+export const demoOpen = (code: string) =>
+  request<Session>(`/demo/control/open/${encodeURIComponent(code)}`, { method: 'POST' });
+

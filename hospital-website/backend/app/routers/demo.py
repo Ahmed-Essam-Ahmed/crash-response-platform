@@ -1,6 +1,7 @@
 """Demo mode endpoints (DEMO_MODE=on only; 404 otherwise).
 
 - GET  /demo/scenario                 random driver + road point for the app's crash button
+- GET  /demo/status                  is demo mode on (sign-in page)
 - GET  /demo/control/hospitals        every active hospital with its live case counts
 - POST /demo/control/open/{code}      sign the control room into that hospital's console
 """
@@ -54,6 +55,12 @@ def _snap(lat: float, lon: float) -> tuple[float, float]:
             return float(loc[1]), float(loc[0])
     except Exception:  # noqa: BLE001
         return lat, lon
+
+
+@router.get("/status", dependencies=[Depends(_demo_on)])
+def status():
+    """Lets the sign-in page offer the control room (404 when demo mode is off)."""
+    return {"demo": True, "control_email": demo_seed.CONTROL_EMAIL}
 
 
 @router.get("/scenario", dependencies=[Depends(_demo_on), Depends(ingest_key)])

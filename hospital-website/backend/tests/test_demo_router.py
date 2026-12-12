@@ -53,8 +53,14 @@ class DemoRouterTest(unittest.TestCase):
             self.assertEqual(self.client.get("/demo/scenario", headers=KEY).status_code, 404)
             self.assertEqual(self.client.get("/demo/control/hospitals").status_code, 404)
             self.assertEqual(self.client.post("/demo/control/open/x").status_code, 404)
+            self.assertEqual(self.client.get("/demo/status").status_code, 404)
             r = self.client.post("/auth/login", json={"email": "control@demo.safedrive", "password": "control123"})
             self.assertEqual(r.status_code, 403)
+
+    def test_status_tells_the_sign_in_page_demo_mode_is_on(self):
+        r = self.client.get("/demo/status")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"demo": True, "control_email": "control@demo.safedrive"})
 
     def test_scenario_has_driver_contacts_and_egypt_road_point(self):
         r = self.client.get("/demo/scenario", headers=KEY)

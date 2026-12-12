@@ -9,7 +9,7 @@ export type IncidentStatus =
   | 'closed'
   | 'cancelled';
 
-export type Role = 'authority' | 'staff';
+export type Role = 'authority' | 'staff' | 'demo_control';
 
 export interface IncidentEvent {
   status: IncidentStatus;
