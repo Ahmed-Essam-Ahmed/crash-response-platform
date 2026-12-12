@@ -103,12 +103,16 @@ def seed_hospitals(db, path: Path) -> int:
 def seed_drivers(db, path: Path, phone: str) -> int:
     if not phone:
         log.warning("DEMO_CONTACT_PHONE is not set: demo drivers' contacts have no phone number")
-    have = {code for (code,) in db.query(models.DemoDriver.code).all()}
+    have = {d.code: d for d in db.query(models.DemoDriver).all()}
     added = 0
     for row in json.loads(Path(path).read_text(encoding="utf-8")):
-        if row["code"] in have:
-            continue
         contacts = [{**c, "phone": c.get("phone", "").replace("{TEAM_PHONE}", phone)} for c in row["contacts"]]
+        existing = have.get(row["code"])
+        if existing is not None:
+            # Seeded earlier without (or with another) team phone: bring the contacts up to date.
+            if phone and existing.contacts_json != json.dumps(contacts, ensure_ascii=False):
+                existing.contacts_json = json.dumps(contacts, ensure_ascii=False)
+            continue
         db.add(models.DemoDriver(code=row["code"], full_name=row["full_name"], age=row["age"], gender=row["gender"],
                                  blood_type=row.get("blood_type"), conditions=row.get("conditions"),
                                  medications=row.get("medications"), allergies=row.get("allergies"),

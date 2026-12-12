@@ -77,6 +77,13 @@ class DemoSeedTest(unittest.TestCase):
         contacts = json.loads(self.db.query(models.DemoDriver).one().contacts_json)
         self.assertEqual(contacts[0]["phone"], "")
 
+    def test_restart_with_team_phone_fixes_contacts_seeded_without_it(self):
+        with self.assertLogs("uvicorn.error", level="WARNING"):
+            demo_seed.seed_drivers(self.db, self.drv_path, phone="")
+        self.assertEqual(demo_seed.seed_drivers(self.db, self.drv_path, phone="01000000000"), 0)
+        contacts = json.loads(self.db.query(models.DemoDriver).one().contacts_json)
+        self.assertEqual({c["phone"] for c in contacts}, {"01000000000"})
+
     def test_staff_user_created_on_demand(self):
         h = models.Hospital(code="x-cairo", name="X Hospital", lat=30.0, lon=31.2, trauma_level=1)
         self.db.add(h)

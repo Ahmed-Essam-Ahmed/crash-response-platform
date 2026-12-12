@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -69,6 +70,15 @@ void main() {
     expect(
       DemoScenarioClient(baseUrl: 'http://h', ingestKey: 'k', client: client).fetch(),
       throwsA(isA<DemoScenarioException>()),
+    );
+  });
+
+  test('an unreachable website gives a short message naming the address', () async {
+    final client = MockClient((_) async => throw const SocketException('no route'));
+    await expectLater(
+      DemoScenarioClient(baseUrl: 'http://172.20.10.2:8000', ingestKey: 'k', client: client).fetch(),
+      throwsA(isA<DemoScenarioException>().having((e) => e.message, 'message',
+          'Website not reachable at 172.20.10.2:8000 — is it running and on the same Wi-Fi?')),
     );
   });
 }

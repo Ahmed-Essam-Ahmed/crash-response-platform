@@ -49,9 +49,10 @@ class DemoScenarioClient {
     try {
       res = await _client
           .get(_endpoint, headers: {'X-Ingest-Key': ingestKey})
-          .timeout(const Duration(seconds: 8));
-    } catch (e) {
-      throw DemoScenarioException('Website not reachable ($e)');
+          .timeout(const Duration(seconds: 20));
+    } catch (_) {
+      throw DemoScenarioException(
+          'Website not reachable at ${_endpoint.authority} — is it running and on the same Wi-Fi?');
     }
     if (res.statusCode == 404) {
       throw const DemoScenarioException('Demo mode is off on the website (start it with DEMO_MODE=on)');
