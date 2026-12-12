@@ -93,4 +93,4 @@ REGISTRY_REVIEW_KEY = os.environ.get("REGISTRY_REVIEW_KEY", "")
 DEMO_MODE = os.environ.get("DEMO_MODE", "off") == "on"
 # The team number every demo emergency contact points at. Kept out of git.
 DEMO_CONTACT_PHONE = os.environ.get("DEMO_CONTACT_PHONE", "")
-DEMO_DATA_DIR = Path(__file__).resolve().parent / "data"
+DEMO_DATA_DIR = Path(__file__).resolve().parent / "demo_data"

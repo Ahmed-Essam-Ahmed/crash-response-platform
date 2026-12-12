@@ -1,0 +1,4052 @@
+[
+ {
+  "lat": 31.12766,
+  "lon": 29.812956,
+  "road": "Alexandria, Marsa Matrouh Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.773727,
+  "lon": 28.9905,
+  "road": "primary road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.229798,
+  "lon": 29.993264,
+  "road": "Gamila Bouhered Street",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.95562,
+  "lon": 29.563778,
+  "road": "primary road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.306976,
+  "lon": 30.050637,
+  "road": "primary road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.816978,
+  "lon": 29.031495,
+  "road": "International Coastal Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.277529,
+  "lon": 30.003863,
+  "road": "Al Geish Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.797748,
+  "lon": 28.933225,
+  "road": "Al Petrol Abou Snan Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.183211,
+  "lon": 29.994671,
+  "road": "The Ring Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.286238,
+  "lon": 30.044228,
+  "road": "Malek Hanafy Street",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.127061,
+  "lon": 29.809483,
+  "road": "primary road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.221644,
+  "lon": 29.948649,
+  "road": "Victor Emanuele Al Talet Street",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.295314,
+  "lon": 30.067204,
+  "road": "primary road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.180122,
+  "lon": 29.882186,
+  "road": "Al Tarikh Bridge",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.657767,
+  "lon": 29.60489,
+  "road": "Wadi Al Natroun, Al Alamein Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.227404,
+  "lon": 29.939238,
+  "road": "Al Geish Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.221586,
+  "lon": 29.993597,
+  "road": "Lowa' Shahid Mohamed Kamel Abd al Satar Bridge",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.767582,
+  "lon": 28.918385,
+  "road": "Al Petrol Abou Snan Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.798,
+  "lon": 29.042426,
+  "road": "كوبري الشهيد نقييب كريم فؤاد",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.172618,
+  "lon": 29.911357,
+  "road": "Al Shahid Aqid Mohamed Samir Hassn Fathy Bridge",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.234096,
+  "lon": 29.947362,
+  "road": "Al Geish Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.219152,
+  "lon": 29.993939,
+  "road": "Lowa' Shahid Mohamed Kamel Abd al Satar Bridge",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 30.653908,
+  "lon": 29.687027,
+  "road": "Side Wadi Al Natroun, Al Alamein Road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.216013,
+  "lon": 29.994093,
+  "road": "Lowa' Shahid Mohamed Kamel Abd al Satar Bridge",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 31.004384,
+  "lon": 29.641469,
+  "road": "trunk road",
+  "governorate": "Alexandria"
+ },
+ {
+  "lat": 24.636602,
+  "lon": 32.948639,
+  "road": "Cairo, Aswan Eastern Desert Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.083606,
+  "lon": 32.890348,
+  "road": "Ferial Square",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.027669,
+  "lon": 34.75163,
+  "road": "Berenice-Sheik Shazly",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.582385,
+  "lon": 32.948256,
+  "road": "Kalabsha Axis",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.03925,
+  "lon": 32.882685,
+  "road": "25",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.797362,
+  "lon": 32.266813,
+  "road": "Wadi Al Soboaa Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.11648,
+  "lon": 32.899817,
+  "road": "Al Smad Bahary Street",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.422317,
+  "lon": 32.935592,
+  "road": "Cairo, Aswan Eastern Desert Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.105599,
+  "lon": 32.905932,
+  "road": "Al Smad Street",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.793138,
+  "lon": 31.416512,
+  "road": "Abou Sambal, East Al Ewinat Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.664171,
+  "lon": 32.947462,
+  "road": "Al Madiq Bridge",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.805119,
+  "lon": 31.397674,
+  "road": "Abou Sambal, East Al Ewinat Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.580141,
+  "lon": 32.94864,
+  "road": "Kalabsha Axis",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.054798,
+  "lon": 32.882124,
+  "road": "Al Sadat Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.193833,
+  "lon": 32.877856,
+  "road": "trunk road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.058867,
+  "lon": 32.833517,
+  "road": "Luxor, Aswan Western Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.360999,
+  "lon": 31.604689,
+  "road": "Aswan, Abou Sambal Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.169558,
+  "lon": 32.85122,
+  "road": "trunk road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.696943,
+  "lon": 35.846474,
+  "road": "Hala'ib W Shalateen Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.455918,
+  "lon": 32.869199,
+  "road": "Aswan Western Agricultural Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.814316,
+  "lon": 31.464836,
+  "road": "Aswan, Abou Sambal Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.049639,
+  "lon": 32.921463,
+  "road": "Al Elaqy Road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.042492,
+  "lon": 32.881912,
+  "road": "25",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 24.029171,
+  "lon": 32.858788,
+  "road": "trunk road",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 22.795259,
+  "lon": 31.4464,
+  "road": "Al Doctor Kamal Al Ganzori Axis",
+  "governorate": "Aswan"
+ },
+ {
+  "lat": 27.192066,
+  "lon": 30.868485,
+  "road": "primary road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.54281,
+  "lon": 30.768062,
+  "road": "Dirot Al Gadid Axis",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.18784,
+  "lon": 31.220661,
+  "road": "primary road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.211004,
+  "lon": 31.234803,
+  "road": "trunk road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.194178,
+  "lon": 31.181769,
+  "road": "25th January Bridge",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.304501,
+  "lon": 30.968816,
+  "road": "Manfalot Bridge",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.525124,
+  "lon": 30.848873,
+  "road": "Dirot Al Gadid Axis",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.204554,
+  "lon": 31.228903,
+  "road": "trunk road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.187977,
+  "lon": 31.220761,
+  "road": "primary road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 26.895563,
+  "lon": 31.442273,
+  "road": "Aswan Western Agricultural Road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.460291,
+  "lon": 30.654291,
+  "road": "primary road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.195175,
+  "lon": 31.181444,
+  "road": "primary road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.373652,
+  "lon": 30.903925,
+  "road": "Aswan Western Agricultural Road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.531638,
+  "lon": 30.823412,
+  "road": "Dirot Al Gadid Axis",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.225305,
+  "lon": 31.064951,
+  "road": "Aswan Western Agricultural Road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.567779,
+  "lon": 30.808363,
+  "road": "Al Moaahada Bridge",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.240732,
+  "lon": 31.2663,
+  "road": "trunk road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 26.882785,
+  "lon": 31.439046,
+  "road": "trunk road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.18993,
+  "lon": 31.113107,
+  "road": "Asyout, Al Khargah Road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.56808,
+  "lon": 30.812418,
+  "road": "Aswan Western Agricultural Road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 26.890787,
+  "lon": 31.472308,
+  "road": "trunk road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.31574,
+  "lon": 30.922237,
+  "road": "Sheikh Mohammed Siddiq Al Minshawi Axis",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.225685,
+  "lon": 31.248359,
+  "road": "trunk road",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.524675,
+  "lon": 30.842082,
+  "road": "Dirot Al Gadid Axis",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 27.529242,
+  "lon": 30.825846,
+  "road": "Dirot Al Gadid Axis",
+  "governorate": "Asyut"
+ },
+ {
+  "lat": 31.028733,
+  "lon": 30.447694,
+  "road": "primary road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.043841,
+  "lon": 30.438072,
+  "road": "The Ring Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.052319,
+  "lon": 30.457371,
+  "road": "The Ring Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 30.523315,
+  "lon": 30.23135,
+  "road": "Wadi Al Natroun, Al Amein Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.046171,
+  "lon": 30.44713,
+  "road": "The Ring Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.139145,
+  "lon": 30.658262,
+  "road": "Al Sharikat Street",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.305199,
+  "lon": 30.514852,
+  "road": "primary road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.271012,
+  "lon": 30.521081,
+  "road": "Desouk, Mutubis Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.144066,
+  "lon": 30.676042,
+  "road": "Kafr Al Sheikh, Desouk Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.27187,
+  "lon": 30.520967,
+  "road": "Gammal Abd Al Naser Street",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.044663,
+  "lon": 30.463288,
+  "road": "primary road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.305447,
+  "lon": 30.523139,
+  "road": "primary road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.207993,
+  "lon": 30.544801,
+  "road": "Desouk, Mutubis Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.387872,
+  "lon": 30.413901,
+  "road": "Abd Al Salam Aref Street",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.211597,
+  "lon": 30.556772,
+  "road": "Desouk, Mutubis Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.065687,
+  "lon": 30.471722,
+  "road": "The Ring Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 30.88398,
+  "lon": 30.661084,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.031816,
+  "lon": 30.442201,
+  "road": "Damanhour Al Alwi Bridge",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.30601,
+  "lon": 30.516439,
+  "road": "primary road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.046172,
+  "lon": 30.446775,
+  "road": "The Ring Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.287836,
+  "lon": 30.514631,
+  "road": "primary road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.046922,
+  "lon": 30.448663,
+  "road": "The Ring Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.083745,
+  "lon": 30.305598,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 30.582107,
+  "lon": 30.173894,
+  "road": "Side Cairo, Alexandria Desert Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 31.027271,
+  "lon": 30.675439,
+  "road": "Damanhour, Shabrakhit Road",
+  "governorate": "Beheira"
+ },
+ {
+  "lat": 29.185589,
+  "lon": 31.1589,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.119025,
+  "lon": 31.099734,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.284688,
+  "lon": 31.269839,
+  "road": "194",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.093394,
+  "lon": 31.108021,
+  "road": "trunk road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.097224,
+  "lon": 31.106701,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 28.641601,
+  "lon": 30.800628,
+  "road": "Cairo, Asyout Agricultural Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.294193,
+  "lon": 31.227614,
+  "road": "Al Minya, Al Wasta Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.112116,
+  "lon": 31.101825,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.074918,
+  "lon": 31.08454,
+  "road": "Port Said Street",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.075162,
+  "lon": 31.084953,
+  "road": "Salah Salem Street",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.166924,
+  "lon": 31.085507,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.34935,
+  "lon": 31.191084,
+  "road": "Al Wasta Al Alwi Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.095011,
+  "lon": 31.135092,
+  "road": "Adly Mansour Axis",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 28.832449,
+  "lon": 30.895252,
+  "road": "Cairo, Asyout Agricultural Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.355592,
+  "lon": 31.248384,
+  "road": "Al Korimat , Kafr Al Desmy Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.005772,
+  "lon": 31.082963,
+  "road": "Al Minya, Al Wasta Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.095077,
+  "lon": 31.0961,
+  "road": "Ring Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.34918,
+  "lon": 31.205185,
+  "road": "Al Wasta Al Alwi Bridge",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.231086,
+  "lon": 31.033159,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.091681,
+  "lon": 31.079865,
+  "road": "Ring Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 28.826241,
+  "lon": 30.976175,
+  "road": "Al Minya, Al Wasta Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.093501,
+  "lon": 31.140188,
+  "road": "Adly Mansour Axis",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.295495,
+  "lon": 31.241924,
+  "road": "Korimat, Al Zaafarana Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.320002,
+  "lon": 31.191338,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 29.132209,
+  "lon": 31.095938,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Beni Suef"
+ },
+ {
+  "lat": 30.0696,
+  "lon": 31.290716,
+  "road": "Extension Ramsis Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.082866,
+  "lon": 31.237464,
+  "road": "Gesr Al Bahr Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 29.957925,
+  "lon": 31.682411,
+  "road": "The Regional Ring Road",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.006963,
+  "lon": 31.279359,
+  "road": "Al Doctor Taha Hussein Bridge",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.085503,
+  "lon": 31.323586,
+  "road": "Al Sayed Al Marghany Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.082834,
+  "lon": 31.340575,
+  "road": "Al Nozha Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 29.910466,
+  "lon": 31.460746,
+  "road": "Mohamed Naguib Axis",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 29.98378,
+  "lon": 31.752451,
+  "road": "Al Sheikh Mohamed Ibn Zaid Southern Axis",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.140257,
+  "lon": 31.413948,
+  "road": "primary road",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 29.999025,
+  "lon": 31.704821,
+  "road": "Al Sheikh Mohamed Ibn Zaid Southern Axis",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.009379,
+  "lon": 31.268744,
+  "road": "Al Tounsy Bridge",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.01461,
+  "lon": 31.341217,
+  "road": "Al Mithaq Bridge",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 29.983154,
+  "lon": 31.56138,
+  "road": "Side Middle Ring Road",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.070944,
+  "lon": 31.35409,
+  "road": "Al Nasr Road",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.143138,
+  "lon": 31.403376,
+  "road": "Al Huckstep Bridge",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.049101,
+  "lon": 31.28669,
+  "road": "Ghehan Al Sadat Axis",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.050687,
+  "lon": 31.311869,
+  "road": "Al Khalifa Al Qaher Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.056707,
+  "lon": 31.374286,
+  "road": "Shinzo Abe Axis",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.047722,
+  "lon": 31.365794,
+  "road": "Ahmed Al Zomor Bridge",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.163452,
+  "lon": 31.338614,
+  "road": "The Ring Road",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.097734,
+  "lon": 31.251148,
+  "road": "Maamal Al Alban Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.022962,
+  "lon": 31.231437,
+  "road": "Al Sad Al Brani Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.058177,
+  "lon": 31.311373,
+  "road": "Al Mokhim Al Da'em Street",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.120595,
+  "lon": 31.540658,
+  "road": "primary road",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 30.070138,
+  "lon": 31.47358,
+  "road": "Abbas Al Aqad Axis",
+  "governorate": "Cairo"
+ },
+ {
+  "lat": 31.173355,
+  "lon": 31.520309,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.032091,
+  "lon": 31.550197,
+  "road": "primary road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.145525,
+  "lon": 31.393124,
+  "road": "Talkha City, International Coastal Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.059894,
+  "lon": 31.350573,
+  "road": "Sahrbin, Al Mansoura Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.862646,
+  "lon": 31.455649,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.076193,
+  "lon": 31.699367,
+  "road": "primary road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.975879,
+  "lon": 31.18799,
+  "road": "The Ring Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.884277,
+  "lon": 31.462072,
+  "road": "Teraa Al Bohiah Al Bahareya Street",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.059103,
+  "lon": 31.34796,
+  "road": "Sahrbin, Al Mansoura Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.081441,
+  "lon": 31.603422,
+  "road": "Al Thawra Street",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.859201,
+  "lon": 31.454334,
+  "road": "Regional Ring Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.223839,
+  "lon": 31.276929,
+  "road": "primary road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.819053,
+  "lon": 31.461622,
+  "road": "Al Zagazig, Al Senbilawin Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.102212,
+  "lon": 31.401023,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.863955,
+  "lon": 31.454796,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.991167,
+  "lon": 31.153771,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.21239,
+  "lon": 31.36647,
+  "road": "Al Horeya Street",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.969374,
+  "lon": 31.219424,
+  "road": "The Ring Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.863481,
+  "lon": 31.455373,
+  "road": "primary road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.206709,
+  "lon": 31.392787,
+  "road": "primary road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.969403,
+  "lon": 31.210402,
+  "road": "The Ring Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.938016,
+  "lon": 31.300136,
+  "road": "Al Taawon Street",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 30.990699,
+  "lon": 31.15382,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.192801,
+  "lon": 31.507273,
+  "road": "trunk road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.19579,
+  "lon": 31.39199,
+  "road": "Talkha City, International Coastal Road",
+  "governorate": "Dakahlia"
+ },
+ {
+  "lat": 31.381422,
+  "lon": 31.956815,
+  "road": "International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.104785,
+  "lon": 31.743709,
+  "road": "primary road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.428136,
+  "lon": 31.811764,
+  "road": "trunk road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.330755,
+  "lon": 31.718429,
+  "road": "Damietta, Ras Al Bar Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.451397,
+  "lon": 31.783462,
+  "road": "Ras Al Bar, Damietta Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.400222,
+  "lon": 31.784727,
+  "road": "Ezbet Al Nahda Bridge",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.366755,
+  "lon": 32.013735,
+  "road": "International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.424943,
+  "lon": 31.636145,
+  "road": "Gammal Abd Al Naser Street",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.203104,
+  "lon": 31.634032,
+  "road": "Damietta, Al Mansoura Agricultural Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.463639,
+  "lon": 31.791543,
+  "road": "Ras Al Bar, Damietta Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.313477,
+  "lon": 31.709447,
+  "road": "Damietta, Al Mansoura Agricultural Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.371831,
+  "lon": 31.996391,
+  "road": "International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.278581,
+  "lon": 31.695343,
+  "road": "Damietta, Al Mansoura Agricultural Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.401583,
+  "lon": 31.904304,
+  "road": "Port Said Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.395784,
+  "lon": 31.870339,
+  "road": "trunk road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.366049,
+  "lon": 31.462993,
+  "road": "Talkha City, International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.39874,
+  "lon": 31.782323,
+  "road": "Ezbet Al Nahda Bridge",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.426742,
+  "lon": 31.639142,
+  "road": "Gammal Abd Al Naser Street",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.463637,
+  "lon": 31.791601,
+  "road": "Ras Al Bar, Damietta Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.437057,
+  "lon": 31.766885,
+  "road": "International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.321062,
+  "lon": 31.710526,
+  "road": "Kafr Saad, Farskour Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.419831,
+  "lon": 31.775572,
+  "road": "Damietta, Cairo Al Sarei Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.434254,
+  "lon": 31.565582,
+  "road": "International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.402743,
+  "lon": 31.899941,
+  "road": "Port Said Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 31.429899,
+  "lon": 31.765413,
+  "road": "International Coastal Road",
+  "governorate": "Damietta"
+ },
+ {
+  "lat": 29.319867,
+  "lon": 30.819503,
+  "road": "Cairo, Al Fayoum Ring Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.528405,
+  "lon": 31.25065,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.46257,
+  "lon": 31.213349,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.349693,
+  "lon": 31.164041,
+  "road": "Al Wasta Al Alwi Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.344769,
+  "lon": 30.789458,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.190696,
+  "lon": 30.905767,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.187867,
+  "lon": 30.904194,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.350037,
+  "lon": 31.17324,
+  "road": "Al Wasta Al Alwi Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.505017,
+  "lon": 31.271059,
+  "road": "Al Wadi, Kafr Al Desmy RoadRoad",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.241634,
+  "lon": 31.013624,
+  "road": "Al Fayoum, Bani Sewif Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.546993,
+  "lon": 31.251636,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.44058,
+  "lon": 30.662902,
+  "road": "Qaroun Lake Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.080182,
+  "lon": 30.343411,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.336729,
+  "lon": 30.85182,
+  "road": "Cairo, Al Fayoum Ring Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.469578,
+  "lon": 30.946027,
+  "road": "23rd July Street",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.395163,
+  "lon": 30.708162,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.398401,
+  "lon": 30.713145,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.312747,
+  "lon": 30.851476,
+  "road": "Ibrahim Al Darwish Street",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.496546,
+  "lon": 31.231954,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.359195,
+  "lon": 30.468728,
+  "road": "Wadi Al Rayan Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.187602,
+  "lon": 30.90682,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.516236,
+  "lon": 31.275534,
+  "road": "Al Wadi, Manshah Al Abbas Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.187355,
+  "lon": 30.907378,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.36369,
+  "lon": 30.861708,
+  "road": "Cairo, Al Fayoum Desert Road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 29.392409,
+  "lon": 30.703453,
+  "road": "primary road",
+  "governorate": "Fayoum"
+ },
+ {
+  "lat": 30.71593,
+  "lon": 31.047898,
+  "road": "trunk road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.894741,
+  "lon": 31.097511,
+  "road": "Al Mahala, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.800075,
+  "lon": 31.014209,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.787028,
+  "lon": 30.972903,
+  "road": "primary road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.716204,
+  "lon": 31.231423,
+  "road": "Mit Ghamr, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.862827,
+  "lon": 31.014903,
+  "road": "primary road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.77466,
+  "lon": 31.258665,
+  "road": "Beshla Al Alwi Bridge",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.716756,
+  "lon": 31.212069,
+  "road": "primary road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.796373,
+  "lon": 30.985564,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.840216,
+  "lon": 31.014949,
+  "road": "Kafr Al Sheikh, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.812801,
+  "lon": 31.004391,
+  "road": "Kafr Al Sheikh, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.844588,
+  "lon": 31.014954,
+  "road": "Kafr Al Sheikh, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.909493,
+  "lon": 31.000186,
+  "road": "primary road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.81551,
+  "lon": 30.83988,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.715401,
+  "lon": 31.229942,
+  "road": "primary road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.81146,
+  "lon": 30.858826,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.913502,
+  "lon": 31.008847,
+  "road": "Tanta, Kafr Al Sheikh Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.764589,
+  "lon": 30.989162,
+  "road": "Tanta, Shebin Al Koum Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.815686,
+  "lon": 30.839514,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.900984,
+  "lon": 31.103672,
+  "road": "Al Mahala, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.888898,
+  "lon": 31.090391,
+  "road": "Al Mahala, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.740908,
+  "lon": 31.262046,
+  "road": "Al Mansoura, Mit Ghamr Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.939605,
+  "lon": 30.97208,
+  "road": "primary road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.73611,
+  "lon": 31.26808,
+  "road": "Al Mansoura, Mit Ghamr Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 30.731291,
+  "lon": 31.239702,
+  "road": "Mit Ghamr, Tanta Road",
+  "governorate": "Gharbia"
+ },
+ {
+  "lat": 29.701854,
+  "lon": 31.288114,
+  "road": "primary road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.835509,
+  "lon": 31.135557,
+  "road": "trunk road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.631911,
+  "lon": 31.26299,
+  "road": "primary road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.004978,
+  "lon": 31.189308,
+  "road": "Al Ahram Street",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.727298,
+  "lon": 30.991863,
+  "road": "Cairo, Al Fayoum Desert Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.696394,
+  "lon": 30.981198,
+  "road": "Cairo, Al Fayoum Desert Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.684894,
+  "lon": 31.271149,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.797509,
+  "lon": 31.279123,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.991416,
+  "lon": 31.153292,
+  "road": "Al Ahram Street",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.005155,
+  "lon": 31.044377,
+  "road": "primary road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.958996,
+  "lon": 30.89279,
+  "road": "trunk road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.720188,
+  "lon": 31.256177,
+  "road": "Cairo,Asyout Agricultural Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.869849,
+  "lon": 31.073591,
+  "road": "29",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.960021,
+  "lon": 31.287369,
+  "road": "Al Nasr Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.058418,
+  "lon": 31.126843,
+  "road": "The White Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.698131,
+  "lon": 30.981065,
+  "road": "Cairo, Al Fayoum Desert Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.015811,
+  "lon": 31.228314,
+  "road": "Al Malek Al Saleh Bridge",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.958087,
+  "lon": 31.107927,
+  "road": "Cairo, Al Fayoum Desert Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.914446,
+  "lon": 30.928688,
+  "road": "Al Markazy Axis",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.929381,
+  "lon": 30.915511,
+  "road": "Al Markazy Axis",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.727393,
+  "lon": 30.992413,
+  "road": "Cairo, Al Fayoum Desert Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.882823,
+  "lon": 31.37425,
+  "road": "Side Middle Ring Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 29.703587,
+  "lon": 31.410839,
+  "road": "Cairo-Asyout Desert Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.058265,
+  "lon": 31.12729,
+  "road": "The White Road",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.003369,
+  "lon": 31.185742,
+  "road": "Al Ahram Street",
+  "governorate": "Giza"
+ },
+ {
+  "lat": 30.70279,
+  "lon": 31.998874,
+  "road": "Al Salheya, Al Qantarah Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.820966,
+  "lon": 32.274662,
+  "road": "Al Salheya, Al Qantarah Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.592618,
+  "lon": 32.265301,
+  "road": "trunk road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.896844,
+  "lon": 32.348381,
+  "road": "Port Said, Al Qantarah East Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.457517,
+  "lon": 32.372436,
+  "road": "Ras Sedr, Al Qantra Sharq Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.812244,
+  "lon": 32.364023,
+  "road": "Ras Sedr, Al Qantra Sharq Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.775192,
+  "lon": 32.007881,
+  "road": "Faqos, Al Fardan Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.587249,
+  "lon": 32.267549,
+  "road": "Om Kalthoum Street",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.59103,
+  "lon": 32.306513,
+  "road": "Al Maadeya Street",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.725347,
+  "lon": 32.016019,
+  "road": "Al Salheya, Al Qantarah Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.167824,
+  "lon": 31.985356,
+  "road": "Geneva Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.767692,
+  "lon": 32.013328,
+  "road": "Faqos, Al Fardan Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.619665,
+  "lon": 32.3027,
+  "road": "Tahya Masr Tunnel",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.762201,
+  "lon": 32.01695,
+  "road": "Faqos, Al Fardan Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.575767,
+  "lon": 32.195585,
+  "road": "Cairo, Ismailia Desert Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.613548,
+  "lon": 32.283734,
+  "road": "Mohamed Sabry Mabdi Street",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.589785,
+  "lon": 32.307069,
+  "road": "Al Maadeya Street",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.367947,
+  "lon": 31.920293,
+  "road": "primary road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.564063,
+  "lon": 31.958058,
+  "road": "Al Salheya Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.559453,
+  "lon": 32.235914,
+  "road": "Suez, Al Ismailia Desert Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.817031,
+  "lon": 32.288083,
+  "road": "Al Salheya, Al Qantarah Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.594199,
+  "lon": 32.26482,
+  "road": "Al Lowa' Al Sayed Ahmed Fawzi Tunnel",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.565046,
+  "lon": 32.201855,
+  "road": "Cairo, Ismailia Desert Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.611308,
+  "lon": 32.36496,
+  "road": "trunk road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 30.798214,
+  "lon": 32.364408,
+  "road": "Ras Sedr, Al Qantra Sharq Road",
+  "governorate": "Ismailia"
+ },
+ {
+  "lat": 31.255378,
+  "lon": 30.972846,
+  "road": "Agricultural New Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.112149,
+  "lon": 30.956681,
+  "road": "Al Aistad Street",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.175673,
+  "lon": 30.83033,
+  "road": "primary road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 30.988875,
+  "lon": 30.968808,
+  "road": "Kafr Al Sheikh, Tanta Street",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.579137,
+  "lon": 30.997705,
+  "road": "International Coastal Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.362006,
+  "lon": 30.948491,
+  "road": "Agricultural New Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.158971,
+  "lon": 30.87963,
+  "road": "Kafr Al Sheikh, Desouk Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.089318,
+  "lon": 31.032069,
+  "road": "trunk road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.156594,
+  "lon": 30.881849,
+  "road": "Kafr Al Sheikh, Desouk Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.17417,
+  "lon": 30.860897,
+  "road": "Kafr Al Sheikh, Desouk Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.121951,
+  "lon": 30.956094,
+  "road": "Al Azraq Bridge",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.578227,
+  "lon": 30.9806,
+  "road": "primary road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.097162,
+  "lon": 30.945889,
+  "road": "Al Mohafza Street",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.579202,
+  "lon": 31.142438,
+  "road": "International Coastal Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.144543,
+  "lon": 30.884748,
+  "road": "primary road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.121985,
+  "lon": 30.955987,
+  "road": "Al Azraq Bridge",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 30.981462,
+  "lon": 30.969956,
+  "road": "Kafr Al Sheikh, Tanta Street",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.150017,
+  "lon": 30.886815,
+  "road": "Kafr Al Sheikh, Desouk Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.180601,
+  "lon": 30.794062,
+  "road": "Kafr Al Sheikh, Desouk Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.058526,
+  "lon": 31.065077,
+  "road": "trunk road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.585079,
+  "lon": 31.080898,
+  "road": "Baltim Al Alwi Bridge",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.515167,
+  "lon": 31.066397,
+  "road": "primary road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.361161,
+  "lon": 30.948377,
+  "road": "Agricultural New Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.135904,
+  "lon": 30.966118,
+  "road": "International Coastal Road",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 31.112314,
+  "lon": 30.957557,
+  "road": "Al Qantarah Al Baida' Bridge",
+  "governorate": "Kafr El Sheikh"
+ },
+ {
+  "lat": 25.69049,
+  "lon": 32.713012,
+  "road": "Al Anba Bakhoumious Al Shayeb Street",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.537438,
+  "lon": 32.48586,
+  "road": "Qena, Aswan Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.252225,
+  "lon": 32.614075,
+  "road": "Qena, Aswan Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.565928,
+  "lon": 34.613097,
+  "road": "trunk road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.637824,
+  "lon": 32.598753,
+  "road": "primary road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.69846,
+  "lon": 32.637813,
+  "road": "Kornish Al Nile Street",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.706022,
+  "lon": 32.698177,
+  "road": "Al Anba Bakhoumious Al Shayeb Street",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.131134,
+  "lon": 32.78478,
+  "road": "Shahid Arif Abd Al Aazim Ghanem Ghandour Bridge",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.752043,
+  "lon": 32.65177,
+  "road": "primary road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.68799,
+  "lon": 32.685589,
+  "road": "Airport Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.743884,
+  "lon": 32.773332,
+  "road": "primary road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.668541,
+  "lon": 32.767804,
+  "road": "Al Lowa' Samir Farag Axis",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.791027,
+  "lon": 32.81432,
+  "road": "Qena, Aswan Eastern Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.690557,
+  "lon": 32.682964,
+  "road": "Airport Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.104361,
+  "lon": 32.568074,
+  "road": "Luxor, Aswan Western Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.639015,
+  "lon": 32.602711,
+  "road": "Qena, Aswan Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.682044,
+  "lon": 32.668275,
+  "road": "Qena, Aswan Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.696087,
+  "lon": 32.706581,
+  "road": "Al Anba Bakhoumious Al Shayeb Street",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.538099,
+  "lon": 34.618252,
+  "road": "Al Qusair, Marsa Aalam Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.689014,
+  "lon": 32.715327,
+  "road": "Al Lowa' Samir Farag Axis",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.580762,
+  "lon": 32.448729,
+  "road": "Luxor, Al Khargah Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.853621,
+  "lon": 32.779121,
+  "road": "Aal Al Sheikh Bridge",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.710418,
+  "lon": 32.649063,
+  "road": "Maabad Al Karnak Street",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.537951,
+  "lon": 34.618167,
+  "road": "Al Qusair, Marsa Aalam Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 25.34779,
+  "lon": 34.72953,
+  "road": "Al Qusair, Marsa Aalam Road",
+  "governorate": "Luxor"
+ },
+ {
+  "lat": 31.576437,
+  "lon": 25.074392,
+  "road": "International Coastal Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.255008,
+  "lon": 27.126886,
+  "road": "Marsa Matrouh, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.039509,
+  "lon": 28.379197,
+  "road": "El Dabaa Cairo Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 29.309691,
+  "lon": 25.510967,
+  "road": "Marsa Matrouh, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.57187,
+  "lon": 25.152988,
+  "road": "International Coastal Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.02823,
+  "lon": 28.382217,
+  "road": "El Dabaa Cairo Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 30.892227,
+  "lon": 27.413884,
+  "road": "primary road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 30.851321,
+  "lon": 28.464994,
+  "road": "primary road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.066488,
+  "lon": 28.048922,
+  "road": "International Coastal Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 28.778552,
+  "lon": 27.094072,
+  "road": "Al Wahat Al Bahareya, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.008123,
+  "lon": 28.380407,
+  "road": "El Dabaa Cairo Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 29.267863,
+  "lon": 25.573794,
+  "road": "Al Wahat Al Bahareya, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.348673,
+  "lon": 27.218299,
+  "road": "Marsa Matrouh, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.256695,
+  "lon": 27.124049,
+  "road": "Marsa Matrouh, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.140169,
+  "lon": 27.679125,
+  "road": "International Coastal Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.610743,
+  "lon": 25.926527,
+  "road": "Al Farik Mohamed Shehata Street",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.309771,
+  "lon": 27.293904,
+  "road": "Alexandria, Marsa Matrouh Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.320925,
+  "lon": 27.180844,
+  "road": "Marsa Matrouh, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.354196,
+  "lon": 27.237332,
+  "road": "primary road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.012103,
+  "lon": 28.382567,
+  "road": "primary road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 29.264853,
+  "lon": 25.687011,
+  "road": "Al Wahat Al Bahareya, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.0228,
+  "lon": 28.382944,
+  "road": "El Dabaa Cairo Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 29.198176,
+  "lon": 25.724776,
+  "road": "primary road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.281964,
+  "lon": 27.139365,
+  "road": "Marsa Matrouh, Siwa Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 31.178319,
+  "lon": 27.563502,
+  "road": "International Coastal Road",
+  "governorate": "Matrouh"
+ },
+ {
+  "lat": 28.352381,
+  "lon": 30.743981,
+  "road": "Cairo, Asyout Agricultural Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.770915,
+  "lon": 30.577474,
+  "road": "primary road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.077987,
+  "lon": 30.679772,
+  "road": "primary road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.05798,
+  "lon": 28.007596,
+  "road": "Al Mawkaf Street",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.345833,
+  "lon": 30.696013,
+  "road": "Smalout Al Alwi Axis",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.361304,
+  "lon": 30.63129,
+  "road": "Smalout Al Alwi Axis",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.089864,
+  "lon": 27.977103,
+  "road": "Al Wahat Al Bahareya, Al Farafrah Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.110952,
+  "lon": 30.530364,
+  "road": "primary road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.723255,
+  "lon": 30.794648,
+  "road": "trunk road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.729788,
+  "lon": 30.763681,
+  "road": "trunk road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.110432,
+  "lon": 30.528465,
+  "road": "primary road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.039443,
+  "lon": 27.965253,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.093885,
+  "lon": 30.763798,
+  "road": "Kornish Al Nile Street",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.326288,
+  "lon": 31.000683,
+  "road": "trunk road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.086292,
+  "lon": 30.742222,
+  "road": "The Ring Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.060627,
+  "lon": 27.970055,
+  "road": "Al Wahat Al Bahareya, Al Farafrah Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.724969,
+  "lon": 30.786308,
+  "road": "trunk road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.14218,
+  "lon": 30.96473,
+  "road": "Exit Road to Minya from Eastern Asyout",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 27.733108,
+  "lon": 30.754863,
+  "road": "trunk road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.115066,
+  "lon": 30.746051,
+  "road": "Al Shahid Raed Ahmed Mohamed Abdo Ismail Bridge",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.349017,
+  "lon": 30.673017,
+  "road": "Smalout Al Alwi Axis",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.53034,
+  "lon": 30.667274,
+  "road": "27",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.474143,
+  "lon": 30.821594,
+  "road": "Ra's Ghareb, Al Sheikh Fadl Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.133619,
+  "lon": 30.521988,
+  "road": "Cairo, Asyout Western Desert Road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 28.483179,
+  "lon": 30.563454,
+  "road": "primary road",
+  "governorate": "Minya"
+ },
+ {
+  "lat": 30.432606,
+  "lon": 31.03631,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.371571,
+  "lon": 30.413222,
+  "road": "Side Cairo, Alexandria Desert Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.500247,
+  "lon": 31.00951,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.622103,
+  "lon": 31.101961,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.436227,
+  "lon": 30.33264,
+  "road": "Side Cairo, Alexandria Desert Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.607418,
+  "lon": 31.109547,
+  "road": "Toukh, Tanbisha Bridge",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.343132,
+  "lon": 30.530129,
+  "road": "Al Salam Street",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.546595,
+  "lon": 31.010814,
+  "road": "Gammal Abd Al Naser Street",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.502192,
+  "lon": 31.010732,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.571649,
+  "lon": 31.010589,
+  "road": "Gammal Abd Al Naser Street",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.35659,
+  "lon": 30.530119,
+  "road": "Prima Square",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.460354,
+  "lon": 30.75305,
+  "road": "Regional road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.456143,
+  "lon": 31.033376,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.443016,
+  "lon": 31.03511,
+  "road": "Al Geish Al Bahary Street",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.42996,
+  "lon": 31.036462,
+  "road": "23rd July Street",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.357164,
+  "lon": 30.437542,
+  "road": "Side Cairo, Alexandria Desert Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.51659,
+  "lon": 31.014713,
+  "road": "Gammal Abd Al Naser Street",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.582114,
+  "lon": 31.00803,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.432874,
+  "lon": 31.035754,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.452957,
+  "lon": 31.033465,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.378679,
+  "lon": 30.554954,
+  "road": "Regional road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.468868,
+  "lon": 30.825038,
+  "road": "Shebin Al Koum, Al Sadat Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.641317,
+  "lon": 31.083171,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.46305,
+  "lon": 31.029766,
+  "road": "primary road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 30.270692,
+  "lon": 30.633042,
+  "road": "Side Cairo, Alexandria Desert Road",
+  "governorate": "Monufia"
+ },
+ {
+  "lat": 25.574172,
+  "lon": 28.933026,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.558335,
+  "lon": 29.26985,
+  "road": "trunk road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.446829,
+  "lon": 30.542804,
+  "road": "Darb Al Arbaeein Street",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.537364,
+  "lon": 29.17087,
+  "road": "trunk road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.513693,
+  "lon": 29.041217,
+  "road": "Al Kharga, Mut Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.516408,
+  "lon": 28.986594,
+  "road": "Al Aouina, Al Hendawy Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.485057,
+  "lon": 28.97631,
+  "road": "Al Ewinat, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.492041,
+  "lon": 28.979023,
+  "road": "Al Tahrir Street",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.563777,
+  "lon": 29.230216,
+  "road": "Al Khargah, Mout Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.256522,
+  "lon": 30.535879,
+  "road": "Darb Al Arbaeein Street",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.447903,
+  "lon": 30.542863,
+  "road": "trunk road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.565042,
+  "lon": 29.265942,
+  "road": "Al Khargah, Mout Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.49505,
+  "lon": 28.979485,
+  "road": "trunk road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.496332,
+  "lon": 28.979917,
+  "road": "Al Aouina, Al Hendawy Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 24.683703,
+  "lon": 30.600141,
+  "road": "Darb Al Arbaeein Street",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.69911,
+  "lon": 28.756199,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 23.21093,
+  "lon": 29.959765,
+  "road": "Darb Al Arbaeein Street",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.550563,
+  "lon": 28.950362,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.526951,
+  "lon": 28.95871,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 26.729751,
+  "lon": 27.784858,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.478029,
+  "lon": 28.971796,
+  "road": "Al Ewinat, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.490371,
+  "lon": 28.978777,
+  "road": "Al Isaaf Square",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.594753,
+  "lon": 29.231623,
+  "road": "طريق منفلوط -بلاط",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 26.553781,
+  "lon": 27.870415,
+  "road": "trunk road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 25.575021,
+  "lon": 28.924172,
+  "road": "Al Farafrah, Al Wahat Al Dakhlah Road",
+  "governorate": "New Valley"
+ },
+ {
+  "lat": 31.034883,
+  "lon": 33.32384,
+  "road": "Al Qantarah East, Al Arish Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.978779,
+  "lon": 33.882112,
+  "road": "55",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.076226,
+  "lon": 33.575764,
+  "road": "Al Qantarah East, Al Arish Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.02411,
+  "lon": 33.059726,
+  "road": "Al Qantarah East, Al Arish Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.497055,
+  "lon": 33.766311,
+  "road": "primary road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.236688,
+  "lon": 34.239712,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.075971,
+  "lon": 33.57709,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 29.649943,
+  "lon": 34.692153,
+  "road": "Nakhl, Taba Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.142181,
+  "lon": 33.800812,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.496686,
+  "lon": 33.766455,
+  "road": "primary road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.098302,
+  "lon": 33.730545,
+  "road": "trunk road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.642669,
+  "lon": 33.644632,
+  "road": "Al Gefgafa, Abou Owaigla Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.499124,
+  "lon": 33.765408,
+  "road": "primary road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.843132,
+  "lon": 34.117857,
+  "road": "primary road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.990396,
+  "lon": 33.885862,
+  "road": "primary road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 29.65007,
+  "lon": 34.691366,
+  "road": "Newibaa, Taba Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.20689,
+  "lon": 34.079046,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 29.686769,
+  "lon": 34.371988,
+  "road": "Nakhl, Taba Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.143929,
+  "lon": 33.821842,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.129047,
+  "lon": 33.745262,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.838601,
+  "lon": 34.121083,
+  "road": "Abou Owaigla, Al Aewga Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.206946,
+  "lon": 34.079182,
+  "road": "trunk road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 30.838364,
+  "lon": 34.150681,
+  "road": "Abou Owaigla, Al Aewga Road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.096693,
+  "lon": 33.728363,
+  "road": "trunk road",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.160719,
+  "lon": 33.949755,
+  "road": "40",
+  "governorate": "North Sinai"
+ },
+ {
+  "lat": 31.074197,
+  "lon": 32.342079,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.093069,
+  "lon": 32.289869,
+  "road": "3rd July Tunnel",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.284976,
+  "lon": 32.222824,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.22634,
+  "lon": 32.230247,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.300687,
+  "lon": 32.170675,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.093698,
+  "lon": 32.334189,
+  "road": "3rd July Tunnel",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.231781,
+  "lon": 32.29314,
+  "road": "Al Shohda Street",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.074571,
+  "lon": 32.342106,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.093958,
+  "lon": 32.326905,
+  "road": "3rd July Tunnel",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.205509,
+  "lon": 32.299241,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 30.993071,
+  "lon": 32.800294,
+  "road": "Al Qantarah East, Al Arish Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.280018,
+  "lon": 32.191663,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.330949,
+  "lon": 32.089777,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.09209,
+  "lon": 32.285128,
+  "road": "3rd July Tunnel",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.000198,
+  "lon": 32.344811,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.205254,
+  "lon": 32.298712,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.293288,
+  "lon": 32.164351,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.009061,
+  "lon": 32.587776,
+  "road": "Al Qantarah East, Al Arish Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.090881,
+  "lon": 32.273413,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.152589,
+  "lon": 32.301892,
+  "road": "Ismailia, Port Said Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.290651,
+  "lon": 32.197047,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.278133,
+  "lon": 32.195758,
+  "road": "International Coastal Road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.285045,
+  "lon": 32.220405,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 30.957995,
+  "lon": 32.345683,
+  "road": "primary road",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 31.090588,
+  "lon": 32.275145,
+  "road": "3rd July Tunnel",
+  "governorate": "Port Said"
+ },
+ {
+  "lat": 30.635244,
+  "lon": 31.280294,
+  "road": "Banha, Mit Ghamr Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.306552,
+  "lon": 31.407965,
+  "road": "trunk road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.527439,
+  "lon": 31.246699,
+  "road": "Isnit Al Alwi Bridge",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.475294,
+  "lon": 31.265217,
+  "road": "Banha, Al Zagazig Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.283998,
+  "lon": 31.201787,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.406335,
+  "lon": 31.039798,
+  "road": "23rd July Street",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.549844,
+  "lon": 31.141788,
+  "road": "Qweisna Al Olwi Bridge",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.346175,
+  "lon": 31.044507,
+  "road": "Al Bagour, Al Qanater Al Khiria Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.305056,
+  "lon": 31.400095,
+  "road": "Side Middle Ring Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.529456,
+  "lon": 31.250189,
+  "road": "Isnit Al Alwi Bridge",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.475114,
+  "lon": 31.201224,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.530944,
+  "lon": 31.252573,
+  "road": "Isnit Al Alwi Bridge",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.507915,
+  "lon": 31.160759,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.280283,
+  "lon": 31.07325,
+  "road": "Al Bagour, Al Qanater Al Khiria Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.454449,
+  "lon": 31.225291,
+  "road": "Banha, Al Zagazig Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.496322,
+  "lon": 31.325724,
+  "road": "Banha, Al Zagazig Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.307199,
+  "lon": 31.407728,
+  "road": "trunk road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.456648,
+  "lon": 31.18741,
+  "road": "Mohamed Naguib Street",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.390461,
+  "lon": 31.043807,
+  "road": "Al Bagour, Al Qanater Al Khiria Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.485747,
+  "lon": 31.310152,
+  "road": "Banha, Al Zagazig Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.52464,
+  "lon": 31.241853,
+  "road": "Banha, Mit Ghamr Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.457041,
+  "lon": 31.197907,
+  "road": "Cairo, Alexandria Agricultural Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.283547,
+  "lon": 31.457252,
+  "road": "trunk road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.488838,
+  "lon": 31.31915,
+  "road": "Banha, Al Zagazig Road",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 30.547832,
+  "lon": 31.142768,
+  "road": "Qweisna Al Olwi Bridge",
+  "governorate": "Qalyubia"
+ },
+ {
+  "lat": 26.13007,
+  "lon": 32.713983,
+  "road": "Al Teraa Street",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.144065,
+  "lon": 32.697876,
+  "road": "Asyout, Qena Desert Western Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.929302,
+  "lon": 32.757706,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.016311,
+  "lon": 32.263426,
+  "road": "Al Murashiduh, Al Darb Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.039031,
+  "lon": 32.224686,
+  "road": "Nagaa Hammadi, Dishna Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.084262,
+  "lon": 32.364911,
+  "road": "Asyout, Qena Agricultural Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.146585,
+  "lon": 32.699723,
+  "road": "Dandara Bridge",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.15751,
+  "lon": 32.706169,
+  "road": "Al Dolphin Square",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.108092,
+  "lon": 32.159171,
+  "road": "Awlad Negm Bahgourah, Al Rawatb Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.056014,
+  "lon": 32.227573,
+  "road": "Qarya Dir Al Anba Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.941748,
+  "lon": 32.738621,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.045382,
+  "lon": 32.243055,
+  "road": "Masr, Aswan Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.92923,
+  "lon": 32.758132,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.169653,
+  "lon": 32.709331,
+  "road": "Asyout, Qena Agricultural Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.9246,
+  "lon": 32.797589,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.142518,
+  "lon": 32.696528,
+  "road": "Asyout, Qena Desert Western Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.057343,
+  "lon": 32.22884,
+  "road": "Masr, Aswan Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.926952,
+  "lon": 32.784794,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.1609,
+  "lon": 32.706894,
+  "road": "Qena, Safaga Road",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.91808,
+  "lon": 32.872709,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.924081,
+  "lon": 32.806974,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.142985,
+  "lon": 32.696572,
+  "road": "Al Teraa Street",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.143049,
+  "lon": 32.696644,
+  "road": "Al Teraa Street",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 26.161353,
+  "lon": 32.729408,
+  "road": "Qena Al Alwi Bridge",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 25.924637,
+  "lon": 32.798575,
+  "road": "Al Shahid Bassem Fekry Axis",
+  "governorate": "Qena"
+ },
+ {
+  "lat": 27.232481,
+  "lon": 33.780573,
+  "road": "Ra's Ghareb, Hurghada Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.741712,
+  "lon": 33.5457,
+  "road": "trunk road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.206647,
+  "lon": 33.759058,
+  "road": "The Ring Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.099486,
+  "lon": 34.271393,
+  "road": "Qift, Al Qusair Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.061787,
+  "lon": 33.834492,
+  "road": "primary road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.158084,
+  "lon": 34.243328,
+  "road": "Safaga, Al Qusair Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.396034,
+  "lon": 33.629415,
+  "road": "primary road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.045329,
+  "lon": 34.312316,
+  "road": "Al Qusair, Marsa Aalam Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.059689,
+  "lon": 33.835899,
+  "road": "primary road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.293935,
+  "lon": 33.66889,
+  "road": "Ra's Ghareb, Hurghada Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.276896,
+  "lon": 34.154738,
+  "road": "trunk road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.759658,
+  "lon": 33.929082,
+  "road": "primary road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.049095,
+  "lon": 34.301628,
+  "road": "Al Qusair, Marsa Aalam Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.103974,
+  "lon": 34.282555,
+  "road": "Al Qusair, Marsa Aalam Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.265797,
+  "lon": 34.195,
+  "road": "Safaga, Al Qusair Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.093861,
+  "lon": 33.826579,
+  "road": "Al Nasr Street",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.780296,
+  "lon": 33.498143,
+  "road": "trunk road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.120151,
+  "lon": 33.791703,
+  "road": "Hurghada, Safaga Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.218156,
+  "lon": 33.78795,
+  "road": "The Ring Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.10083,
+  "lon": 34.276692,
+  "road": "Qift, Al Qusair Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.254909,
+  "lon": 33.815825,
+  "road": "Al Lowa' Soliman Mazhar Street",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.104884,
+  "lon": 33.825589,
+  "road": "Al Nasr Street",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.182888,
+  "lon": 33.736258,
+  "road": "The Ring Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 26.355929,
+  "lon": 34.147569,
+  "road": "Safaga, Al Qusair Road",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 27.231362,
+  "lon": 33.83399,
+  "road": "Al Nasr Street",
+  "governorate": "Red Sea"
+ },
+ {
+  "lat": 30.776728,
+  "lon": 31.641575,
+  "road": "Abou Kebir, Kafr Sakr Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.318631,
+  "lon": 31.656299,
+  "road": "primary road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.745784,
+  "lon": 31.432199,
+  "road": "Regional Ring Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.693221,
+  "lon": 31.462898,
+  "road": "Al Zagazig, Al Senbilawin Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.607348,
+  "lon": 31.477075,
+  "road": "Al Lowa' Abd Al Aziz Ali Street",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.748945,
+  "lon": 31.458023,
+  "road": "Al Nasr Street",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.608498,
+  "lon": 31.536252,
+  "road": "Al Geish Street",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.744898,
+  "lon": 31.752232,
+  "road": "Abou Kebir, Faqos Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.668597,
+  "lon": 31.459939,
+  "road": "Regional Ring Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.74577,
+  "lon": 31.668008,
+  "road": "Abou Kebir, Kafr Sakr Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.730845,
+  "lon": 31.813222,
+  "road": "Al Intag Street",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.744654,
+  "lon": 31.668567,
+  "road": "Abou Kebir, Kafr Sakr Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.406289,
+  "lon": 31.582906,
+  "road": "Belbes, Al Zagazig Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.318875,
+  "lon": 31.656013,
+  "road": "primary road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.573877,
+  "lon": 31.512298,
+  "road": "Al Sadr Bridge",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.724633,
+  "lon": 31.665884,
+  "road": "Moustafa Kamel Street",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.730193,
+  "lon": 31.832486,
+  "road": "Al Sahara Bridge",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.212334,
+  "lon": 31.741547,
+  "road": "primary road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.745871,
+  "lon": 31.768057,
+  "road": "Abou Kebir, Faqos Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.741931,
+  "lon": 31.438004,
+  "road": "Regional Ring Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.58614,
+  "lon": 31.508872,
+  "road": "primary road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.70475,
+  "lon": 31.27206,
+  "road": "Al Mansoura, Mit Ghamr Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.575815,
+  "lon": 31.482982,
+  "road": "Al Maahad Al Dini Street",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.318199,
+  "lon": 31.562758,
+  "road": "The Regional Ring Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 30.743637,
+  "lon": 31.434189,
+  "road": "Regional Ring Road",
+  "governorate": "Sharqia"
+ },
+ {
+  "lat": 26.232209,
+  "lon": 31.994632,
+  "road": "Nagaa Hammadi, Sohag Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.584507,
+  "lon": 31.78744,
+  "road": "Asyout, Qena Agricultural Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.661369,
+  "lon": 31.670281,
+  "road": "Asyout, Qena Agricultural Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.540976,
+  "lon": 31.715009,
+  "road": "Sohag Bridge",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.575454,
+  "lon": 31.679062,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.568725,
+  "lon": 31.677767,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.56862,
+  "lon": 31.67779,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.203998,
+  "lon": 32.029738,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.528139,
+  "lon": 31.701764,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.870819,
+  "lon": 32.354845,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.062937,
+  "lon": 31.981868,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.580864,
+  "lon": 31.79115,
+  "road": "Asyout, Qena Agricultural Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.571357,
+  "lon": 31.743492,
+  "road": "Ring Road 320",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.155474,
+  "lon": 31.990016,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.554659,
+  "lon": 31.855186,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.521332,
+  "lon": 31.712402,
+  "road": "Blsfoura Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.338987,
+  "lon": 31.84958,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.17584,
+  "lon": 32.014053,
+  "road": "Nagaa Hammadi, Sohag Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.234595,
+  "lon": 32.065089,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.527745,
+  "lon": 31.702116,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.764496,
+  "lon": 31.51548,
+  "road": "Aswan Western Agricultural Road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.528869,
+  "lon": 31.701666,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.568656,
+  "lon": 31.677198,
+  "road": "primary road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.214475,
+  "lon": 31.998841,
+  "road": "Al Blina Al Alwi Bridge",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 26.553129,
+  "lon": 31.910659,
+  "road": "trunk road",
+  "governorate": "Sohag"
+ },
+ {
+  "lat": 27.979433,
+  "lon": 34.338717,
+  "road": "Sharm Al Sheikh, Dahab Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.91163,
+  "lon": 34.307079,
+  "road": "Ibn Sina Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.059035,
+  "lon": 34.432506,
+  "road": "Al Salam Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.855058,
+  "lon": 34.27442,
+  "road": "Al Madkhal Al Ra'eisy Le Sharm Al Sheikh Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.231322,
+  "lon": 33.656108,
+  "road": "Sharm Al Sheikh, Al Tour Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.014131,
+  "lon": 34.391569,
+  "road": "primary road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.134113,
+  "lon": 34.295977,
+  "road": "Sharm Al Sheikh, Dahab Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 29.037241,
+  "lon": 33.202458,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 29.476989,
+  "lon": 34.820765,
+  "road": "Taba, Rafh Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.266672,
+  "lon": 33.61135,
+  "road": "Sharm Al Sheikh, Al Tour Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.706148,
+  "lon": 33.327846,
+  "road": "Ras Sedr, Al Tour Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.709159,
+  "lon": 33.238079,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.975823,
+  "lon": 34.345497,
+  "road": "Sharm Al Sheikh, Dahab Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.350907,
+  "lon": 33.049284,
+  "road": "Al Zaafarana, Ra's Ghareb Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.216283,
+  "lon": 34.303509,
+  "road": "Sharm Al Sheikh, Dahab Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.868796,
+  "lon": 34.263506,
+  "road": "Ring Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.862814,
+  "lon": 34.258815,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.8637,
+  "lon": 34.245075,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.855132,
+  "lon": 34.274405,
+  "road": "Al Madkhal Al Ra'eisy Le Sharm Al Sheikh Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.251836,
+  "lon": 33.628907,
+  "road": "primary road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.70687,
+  "lon": 33.32816,
+  "road": "Ras Sedr, Al Tour Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 29.630586,
+  "lon": 34.750679,
+  "road": "Nakhl, Taba Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.076117,
+  "lon": 34.282976,
+  "road": "Sharm Al Sheikh, Dahab Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 27.858512,
+  "lon": 34.283669,
+  "road": "Al Madkhal Al Ra'eisy Le Sharm Al Sheikh Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 28.519676,
+  "lon": 34.451896,
+  "road": "Sharm Al Sheikh, Dahab Road",
+  "governorate": "South Sinai"
+ },
+ {
+  "lat": 30.089015,
+  "lon": 31.967382,
+  "road": "trunk road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.410324,
+  "lon": 32.396243,
+  "road": "primary road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.087525,
+  "lon": 32.316388,
+  "road": "Cairo, Suez Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.006049,
+  "lon": 32.47931,
+  "road": "Cairo, Suez Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.420305,
+  "lon": 32.425773,
+  "road": "primary road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.972375,
+  "lon": 32.524608,
+  "road": "Naser Street",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.946533,
+  "lon": 31.936313,
+  "road": "trunk road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.730028,
+  "lon": 34.105084,
+  "road": "Nakhl, Taba Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.909115,
+  "lon": 33.744782,
+  "road": "trunk road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.65569,
+  "lon": 32.309193,
+  "road": "Side Suez, Ain Sokhna Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.080867,
+  "lon": 32.586892,
+  "road": "Al Shahid Ahmed Hamdy Tunnel Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.004926,
+  "lon": 32.481146,
+  "road": "Cairo, Suez Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.95493,
+  "lon": 33.48776,
+  "road": "Nekhel - The Tunnel",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.108629,
+  "lon": 32.597571,
+  "road": "trunk road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.921892,
+  "lon": 33.597575,
+  "road": "Nekhel - The Tunnel",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.029668,
+  "lon": 32.453535,
+  "road": "Hurghada, Ismailia Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.474941,
+  "lon": 32.442439,
+  "road": "Ain Sokhna, Zaafarana Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.758568,
+  "lon": 32.218224,
+  "road": "Al Ein Al Sokhna Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.847382,
+  "lon": 32.487133,
+  "road": "Suez, Ain Sokhna Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.760409,
+  "lon": 32.000508,
+  "road": "trunk road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.718493,
+  "lon": 32.726982,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.832895,
+  "lon": 32.670234,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 30.203202,
+  "lon": 32.608536,
+  "road": "Ras Sedr, Al Qantra Sharq Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.892231,
+  "lon": 32.634367,
+  "road": "Sharm Al Sheikh International Road",
+  "governorate": "Suez"
+ },
+ {
+  "lat": 29.670676,
+  "lon": 32.247877,
+  "road": "Wadi Hajol Road",
+  "governorate": "Suez"
+ }
+]

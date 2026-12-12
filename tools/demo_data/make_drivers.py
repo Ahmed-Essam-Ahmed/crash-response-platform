@@ -11,7 +11,7 @@ import random
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[2] / "hospital-website" / "backend" / "app" / "data" / "demo_drivers.json"
+OUT = Path(__file__).resolve().parents[2] / "hospital-website" / "backend" / "app" / "demo_data" / "demo_drivers.json"
 
 MALE_FIRST = ["Ahmed", "Mohamed", "Mahmoud", "Omar", "Youssef", "Mostafa", "Karim", "Hassan", "Ali", "Amr",
               "Khaled", "Tarek", "Sherif", "Hesham", "Islam", "Walid", "Ibrahim", "Mina", "Bishoy", "Ziad",

@@ -22,7 +22,7 @@ OVERPASS_URLS = [
     "https://overpass.private.coffee/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
-OUT_DIR = Path(__file__).resolve().parents[2] / "hospital-website" / "backend" / "app" / "data"
+OUT_DIR = Path(__file__).resolve().parents[2] / "hospital-website" / "backend" / "app" / "demo_data"
 
 # Governorate capitals (lat, lon): the nearest one names a point's governorate.
 GOVERNORATE_CAPITALS = {
