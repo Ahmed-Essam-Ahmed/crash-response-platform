@@ -117,5 +117,8 @@ def seed_all(db, data_dir: Path, phone: str) -> dict:
         "hospitals": seed_hospitals(db, data_dir / "egypt_hospitals.json"),
         "drivers": seed_drivers(db, data_dir / "demo_drivers.json", phone),
     }
+    from . import demo_history
+
+    counts["history"] = demo_history.seed_history(db)
     log.info("demo seed: %s", counts)
     return counts
