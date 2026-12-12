@@ -18,7 +18,7 @@
     <!-- Crash countdown over the lock screen (alarm-style full-screen alert). -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
     <application
-        android:label="safedrive"
+        android:label="SafeDrive"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
