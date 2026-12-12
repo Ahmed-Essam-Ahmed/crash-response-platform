@@ -12,6 +12,12 @@ DEFAULT_DB = ROOT / "hospital-website" / "data" / "hospital.db"
 
 DB_PATH = os.environ.get("DB_PATH", str(DEFAULT_DB))
 
+# Set DATABASE_URL to read a managed Postgres (Neon/Render/Supabase) instead of
+# the local SQLite file. The hospital backend writes to the same URL, which is
+# what keeps the authority dashboard in sync when the two run as separate free
+# web services.
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+
 CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "*").split(",")
 
 # The dashboard is the national authority's view, so only this role may read it.

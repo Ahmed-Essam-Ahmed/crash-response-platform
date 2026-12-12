@@ -6,6 +6,14 @@ DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_URL = os.environ.get("DATABASE_URL", f"sqlite:///{DATA_DIR / 'hospital.db'}")
+# Managed Postgres providers (Neon, Render, Supabase) hand out `postgres://` or
+# `postgresql://` URLs. Point those at the psycopg 3 driver so SQLAlchemy uses
+# the package we install, rather than assuming psycopg2.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgres://") :]
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgresql://") :]
+
 CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "*").split(",")
 
 PROGRESSION_TICK_SECONDS = 0.5

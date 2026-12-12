@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from auth import AuthError, CurrentUser, get_current_user
 from config import ALLOWED_ROLES, CORS_ORIGINS, DB_PATH
+from dbaccess import backend
 from store import load
 from filters import parse_filters, passes
 from analytics import aggregate, provenance
@@ -48,8 +49,10 @@ async def get_user(authorization: str = Header(default="")) -> CurrentUser:
 
 @app.get("/health")
 def health():
+    if backend() == "postgres":
+        return {"status": "ok", "backend": "postgres"}
     p = Path(db_path)
-    return {"status": "ok", "db": str(db_path), "exists": p.exists()}
+    return {"status": "ok", "backend": "sqlite", "db": str(db_path), "exists": p.exists()}
 
 
 @app.get("/analytics/filters")

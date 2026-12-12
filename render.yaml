@@ -1,0 +1,55 @@
+# Render Blueprint — free managed deployment.
+#
+# Database: a free Neon Postgres (https://neon.tech). Paste its connection
+# string as DATABASE_URL for BOTH services. Backend and analytics no longer
+# share a disk; they share this database instead.
+#
+# Frontend: deploy hospital-website/web to Vercel (see vercel.json).
+#
+# In Render: New + > Blueprint > pick this repo. Render reads this file and
+# asks for the two `sync: false` values (DATABASE_URL, PUBLIC_WEB_URL).
+
+services:
+  - type: web
+    name: crash-backend
+    runtime: python
+    plan: free
+    rootDir: hospital-website/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: INGEST_API_KEY
+        generateValue: true
+      - key: SEED_DEMO_LOGIN
+        value: "1"
+      - key: DEMO_SOURCE
+        value: "on"
+      - key: PUBLIC_WEB_URL
+        sync: false
+
+  - type: web
+    name: crash-analytics
+    runtime: python
+    plan: free
+    rootDir: data-analytics/service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ANALYTICS_ROLES
+        value: authority

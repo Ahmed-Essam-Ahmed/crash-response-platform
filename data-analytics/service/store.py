@@ -2,24 +2,22 @@
 
 Reads incidents, patients, events, hospitals, and offers. Derives region and
 age buckets in a consistent shape so the analytics layer can remain simple.
+Works against the local SQLite file or a managed Postgres via ``DATABASE_URL``.
 """
 
-import json
-import sqlite3
 import threading
 import time
-from datetime import datetime
-from pathlib import Path
 from typing import Any, Dict, List
 
-from config import CACHE_TTL_SECONDS, DEMO_TRIP_PREFIXES, MAX_INCIDENTS
+from config import CACHE_TTL_SECONDS, DB_PATH, DEMO_TRIP_PREFIXES, MAX_INCIDENTS
+from dbaccess import backend, connect, placeholder
 from regions import region_for
 
 _CACHE: Dict[str, dict] = {}
 _CACHE_LOCK = threading.Lock()
 
 
-def _db_signature(path: Path) -> tuple:
+def _db_signature(path) -> tuple:
     """Use the main DB and WAL file so new commits invalidate the cache."""
     parts = []
     for candidate in (path, path.with_name(f"{path.name}-wal")):
@@ -41,15 +39,58 @@ def clear_cache() -> None:
         _CACHE.clear()
 
 
-def load(db_path: str | Path) -> List[Dict[str, Any]]:
-    path = Path(db_path)
-    if not path.exists():
-        return []
+def _incident_query(con):
+    if backend() == "postgres":
+        governorate = "i.governorate"
+    else:
+        columns = {row["name"] for row in con.execute("PRAGMA table_info(incidents)").fetchall()}
+        governorate = "i.governorate" if "governorate" in columns else "NULL AS governorate"
 
-    signature = _db_signature(path)
+    query = f"""
+        SELECT i.alert_id, i.trip_id, i.severity, i.severity_source, i.severity_confidence,
+               i.severity_summary, i.mechanism, i.lat, i.lon, {governorate},
+               i.location_label, i.status, i.destination, i.hospital_id, i.patient_id,
+               i.accepted_at, i.created_at, i.updated_at, i.closed_at, i.eta_scene_seconds,
+               i.eta_hospital_seconds, i.distance_m,
+               p.full_name, p.age, p.blood_type, p.gender,
+               p.conditions, p.medications, p.allergies, p.notes,
+               h.code AS hospital_code, h.name AS hospital_name
+        FROM incidents i
+        LEFT JOIN patient_profiles p ON p.id = i.patient_id
+        LEFT JOIN hospitals h ON h.id = i.hospital_id
+        ORDER BY i.created_at DESC, i.id DESC
+    """
+    params: tuple = ()
+    if MAX_INCIDENTS > 0:
+        query += f" LIMIT {placeholder()}"
+        params = (MAX_INCIDENTS,)
+    return query, params
+
+
+def _execute(con, query: str, params: tuple = ()):
+    if params:
+        return con.execute(query, params)
+    return con.execute(query)
+
+
+def load(db_path: str | Path | None = None) -> List[Dict[str, Any]]:
+    path = None
+    if backend() == "postgres":
+        cache_key = "postgres"
+        signature = None
+    else:
+        path = (db_path or DB_PATH)
+        from pathlib import Path
+
+        path = Path(path)
+        if not path.exists():
+            return []
+        cache_key = str(path)
+        signature = _db_signature(path)
+
     now = time.monotonic()
     with _CACHE_LOCK:
-        cached = _CACHE.get(str(path))
+        cached = _CACHE.get(cache_key)
         if (
             cached is not None
             and cached["signature"] == signature
@@ -57,34 +98,9 @@ def load(db_path: str | Path) -> List[Dict[str, Any]]:
         ):
             return cached["incidents"]
 
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5.0)
-    con.row_factory = sqlite3.Row
-    try:
-        con.execute("PRAGMA busy_timeout=5000")
-        con.execute("PRAGMA query_only=ON")
-        columns = {row["name"] for row in con.execute("PRAGMA table_info(incidents)").fetchall()}
-        governorate = "i.governorate" if "governorate" in columns else "NULL AS governorate"
-        query = f"""
-            SELECT i.alert_id, i.trip_id, i.severity, i.severity_source, i.severity_confidence,
-                   i.severity_summary, i.mechanism, i.lat, i.lon, {governorate},
-                   i.location_label, i.status, i.destination, i.hospital_id, i.patient_id,
-                   i.accepted_at, i.created_at, i.updated_at, i.closed_at, i.eta_scene_seconds,
-                   i.eta_hospital_seconds, i.distance_m,
-                   p.full_name, p.age, p.blood_type, p.gender,
-                   p.conditions, p.medications, p.allergies, p.notes,
-                   h.code AS hospital_code, h.name AS hospital_name
-            FROM incidents i
-            LEFT JOIN patient_profiles p ON p.id = i.patient_id
-            LEFT JOIN hospitals h ON h.id = i.hospital_id
-            ORDER BY i.created_at DESC, i.id DESC
-        """
-        params: tuple = ()
-        if MAX_INCIDENTS > 0:
-            query += " LIMIT ?"
-            params = (MAX_INCIDENTS,)
-        rows = con.execute(query, params).fetchall()
-    finally:
-        con.close()
+    with connect(path) as con:
+        query, params = _incident_query(con)
+        rows = _execute(con, query, params).fetchall()
 
     incidents: List[Dict[str, Any]] = []
     for r in rows:
@@ -125,17 +141,17 @@ def load(db_path: str | Path) -> List[Dict[str, Any]]:
         incidents.append(inc)
 
     # load events
-    event_map = load_events(db_path)
+    event_map = load_events(path)
     for inc in incidents:
         inc["events"] = event_map.get(inc["alert_id"], [])
 
     # load offers (for advanced timing if desired)
-    offer_map = load_offers(db_path)
+    offer_map = load_offers(path)
     for inc in incidents:
         inc["offers"] = offer_map.get(inc["alert_id"], [])
 
     with _CACHE_LOCK:
-        _CACHE[str(path)] = {
+        _CACHE[cache_key] = {
             "signature": signature,
             "loaded_at": time.monotonic(),
             "incidents": incidents,
@@ -143,13 +159,15 @@ def load(db_path: str | Path) -> List[Dict[str, Any]]:
     return incidents
 
 
-def load_events(db_path: str | Path) -> Dict[str, List[Dict[str, Any]]]:
-    path = Path(db_path)
-    if not path.exists():
-        return {}
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5.0)
-    con.row_factory = sqlite3.Row
-    try:
+def load_events(db_path: str | Path | None = None) -> Dict[str, List[Dict[str, Any]]]:
+    from pathlib import Path
+
+    path = None
+    if backend() != "postgres":
+        path = Path(db_path or DB_PATH)
+        if not path.exists():
+            return {}
+    with connect(path) as con:
         rows = con.execute(
             """
             SELECT e.id, e.incident_id, e.status, e.note, e.at_scene, e.created_at,
@@ -159,21 +177,21 @@ def load_events(db_path: str | Path) -> Dict[str, List[Dict[str, Any]]]:
             ORDER BY e.incident_id, e.created_at, e.id
             """
         ).fetchall()
-    finally:
-        con.close()
     out: Dict[str, List[Dict[str, Any]]] = {}
     for r in rows:
         out.setdefault(str(r["alert_id"]), []).append(dict(r))
     return out
 
 
-def load_offers(db_path: str | Path) -> Dict[str, List[Dict[str, Any]]]:
-    path = Path(db_path)
-    if not path.exists():
-        return {}
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5.0)
-    con.row_factory = sqlite3.Row
-    try:
+def load_offers(db_path: str | Path | None = None) -> Dict[str, List[Dict[str, Any]]]:
+    from pathlib import Path
+
+    path = None
+    if backend() != "postgres":
+        path = Path(db_path or DB_PATH)
+        if not path.exists():
+            return {}
+    with connect(path) as con:
         rows = con.execute(
             """
             SELECT o.id, o.incident_id, o.hospital_id, o.stage, o.status,
@@ -184,8 +202,6 @@ def load_offers(db_path: str | Path) -> Dict[str, List[Dict[str, Any]]]:
             ORDER BY o.incident_id, o.offered_at, o.id
             """
         ).fetchall()
-    finally:
-        con.close()
     out: Dict[str, List[Dict[str, Any]]] = {}
     for r in rows:
         out.setdefault(str(r["alert_id"]), []).append(dict(r))

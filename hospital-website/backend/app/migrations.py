@@ -131,6 +131,13 @@ def _existing_indexes(bind) -> set[str]:
 def apply(engine) -> list[str]:
     applied: list[str] = []
 
+    # The additive/rebuild helpers below are written in SQLite dialect. On a
+    # managed Postgres (Neon/Render/Supabase) the schema is created once with
+    # create_all, so there is nothing to migrate in place.
+    if engine.dialect.name != "sqlite":
+        Base.metadata.create_all(bind=engine)
+        return ["create_all"]
+
     Base.metadata.create_all(bind=engine)
 
     with engine.begin() as conn:
