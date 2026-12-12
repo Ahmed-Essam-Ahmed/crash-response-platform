@@ -4,7 +4,7 @@ FROM python:3.12-slim
 WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY server.py .
+COPY server.py log_page.html ./
 ENV PORT=7001 MODEL_PATH=/models/random_forest_v1_final.joblib
 EXPOSE 7001
 # Uses the model if it is there, otherwise demo mode (rule baseline).

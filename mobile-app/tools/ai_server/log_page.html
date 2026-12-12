@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeDrive AI · decision log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E5322D;--ink:#141414;--white:#fff;--green:#19B37A;--grey:#f2f2f0;--line:#e3e3e0;--mute:#6b6b6b;--r:10px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:20px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex:none}
+h1{font:900 clamp(24px,3vw,34px)/1.05 Archivo,Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.sub{opacity:.9;font-size:14px;margin-top:4px}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--grey);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font:800 28px/1.1 Archivo,Inter,sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12.5px;padding:10px 12px;background:var(--grey);white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafaf8}
+tr.new td{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:#ffe1df}to{background:transparent}}
+.pill{display:inline-block;font-weight:700;font-size:12px;padding:3px 9px;border-radius:99px}
+.crash{background:var(--red);color:#fff}
+.ok{background:#d6f5e7;color:#0f6b47}
+.src{background:var(--ink);color:#fff}
+.src.app{background:#e8e8e5;color:var(--ink)}
+.bar{position:relative;width:160px;height:10px;background:#ececea;border-radius:99px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ink)}
+.bar i.hot{background:var(--red)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--green)}
+.num{font-variant-numeric:tabular-nums}
+.feat td{background:#fafaf8;white-space:normal}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;font-size:13px}
+.fgrid span{color:var(--mute)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){tr.new td,.live i{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v13c0 11-7.6 19.4-18 22C13.6 42.4 6 34 6 23V10z" fill="#fff"/><path d="M12 25h7l3-7 5 14 3-7h6" fill="none" stroke="#E5322D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h1>SafeDrive AI · decision log</h1>
+      <div class="sub"><span id="model">connecting…</span> · <span class="live"><i></i>live</span></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="s-total" class="num">0</b><span>decisions</span></div>
+    <div class="stat"><b id="s-crash" class="num">0</b><span>judged crash</span></div>
+    <div class="stat"><b id="s-demo" class="num">0</b><span>from the demo button</span></div>
+    <div class="stat"><b id="s-lat" class="num">–</b><span>avg time per decision</span></div>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Time</th><th>Source</th><th>Verdict</th><th>Crash score vs threshold</th><th>Peak g</th><th>Peak rotation</th><th>Speed before → after</th><th>Rows in</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="empty">No decisions yet. Press "Simulate crash" in the app.</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+{
+  const FEAT = {accel_max:'Peak acceleration (g)',accel_mean:'Mean acceleration (g)',accel_std:'Acceleration spread',
+    gyro_max:'Peak rotation (°/s)',gyro_mean:'Mean rotation (°/s)',gyro_std:'Rotation spread',speed_start:'Speed at start (km/h)',
+    speed_end:'Speed at end (km/h)',speed_max:'Max speed (km/h)',speed_min:'Min speed (km/h)',speed_drop:'Speed drop (km/h)'};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const open = new Set();
+  let seen = null;
+  const tbody = document.getElementById('rows');
+  tbody.addEventListener('click', e => {
+    const tr = e.target.closest('tr.row'); if (!tr) return;
+    const k = tr.dataset.k; open.has(k) ? open.delete(k) : open.add(k); render(last);
+  });
+  let last = [];
+  function render(rows) {
+    last = rows;
+    if (!rows.length) return;
+    const keys = rows.map((r, i) => r.ts + '|' + i);
+    const fresh = seen ? rows.filter(r => !seen.has(r.ts + r.crash_score)) : [];
+    tbody.innerHTML = rows.map(r => {
+      const k = r.ts + r.crash_score, f = r.features || {};
+      const pct = Math.min(100, r.crash_score * 100), thr = Math.min(100, r.threshold * 100);
+      const crash = r.prediction === 'crash';
+      const main = `<tr class="row${fresh.includes(r) ? ' new' : ''}" data-k="${esc(k)}">
+        <td class="num">${esc(r.ts.slice(11))}</td>
+        <td><span class="pill src ${r.source === 'app' ? 'app' : ''}">${esc(r.source)}</span></td>
+        <td><span class="pill ${crash ? 'crash' : 'ok'}">${crash ? 'CRASH' : 'No crash'}</span></td>
+        <td><div style="display:flex;align-items:center;gap:10px"><div class="bar"><i class="${crash ? 'hot' : ''}" style="width:${pct}%"></i><em style="left:${thr}%"></em></div><span class="num">${r.crash_score.toFixed(2)} / ${r.threshold.toFixed(2)}</span></div></td>
+        <td class="num">${(f.accel_max ?? 0).toFixed(2)}</td>
+        <td class="num">${(f.gyro_max ?? 0).toFixed(0)}°/s</td>
+        <td class="num">${(f.speed_start ?? 0).toFixed(0)} → ${(f.speed_end ?? 0).toFixed(0)} km/h</td>
+        <td class="num">${r.rows_in ? r.rows_in.gsensor : ''}</td></tr>`;
+      const det = open.has(k) ? `<tr class="feat"><td colspan="8"><div class="fgrid">${Object.keys(FEAT).map(n =>
+        `<div><span>${FEAT[n]}</span><br><b class="num">${esc((f[n] ?? 0).toFixed(3))}</b></div>`).join('')}
+        <div><span>Model</span><br><b>${esc(r.model_version)}</b></div><div><span>Time to decide</span><br><b class="num">${r.latency_ms} ms</b></div></div></td></tr>` : '';
+      return main + det;
+    }).join('');
+    seen = new Set(rows.map(r => r.ts + r.crash_score));
+    document.getElementById('s-total').textContent = rows.length;
+    document.getElementById('s-crash').textContent = rows.filter(r => r.prediction === 'crash').length;
+    document.getElementById('s-demo').textContent = rows.filter(r => r.source === 'demo').length;
+    document.getElementById('s-lat').textContent = (rows.reduce((a, r) => a + r.latency_ms, 0) / rows.length).toFixed(0) + ' ms';
+  }
+  async function tick() {
+    try { render(await (await fetch('logs?limit=200')).json()); } catch (e) {}
+  }
+  fetch('health').then(r => r.json()).then(h => {
+    document.getElementById('model').textContent = `${h.model_version} · threshold ${h.threshold}`;
+  }).catch(() => {});
+  tick(); setInterval(tick, 2000);
+}
+</script>
+</body>
+</html>

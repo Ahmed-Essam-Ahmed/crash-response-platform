@@ -14,11 +14,18 @@ A real phone on the same Wi-Fi uses http://<PC-IP>:7001
 """
 
 import argparse
+import collections
+import json
 import os
+import threading
+import time
+from datetime import datetime
+from pathlib import Path
 from typing import List
 
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 FEATURES = [
@@ -115,22 +122,71 @@ class Predictor:
         }
 
 
-def create_app(predictor: Predictor) -> FastAPI:
+class PredictionLog:
+    """Every decision the model makes, newest first, for the log page.
+    Kept in memory (last max_items) and appended to a JSON-lines file."""
+
+    def __init__(self, max_items: int = 500, path: Path | None = None):
+        self._items = collections.deque(maxlen=max_items)
+        self._path = Path(path) if path else None
+        self._lock = threading.Lock()
+
+    def add(self, entry: dict) -> None:
+        with self._lock:
+            self._items.append(entry)
+            if self._path:
+                with self._path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(entry) + "\n")
+
+    def latest(self, limit: int = 50) -> list:
+        with self._lock:
+            return list(reversed(self._items))[:limit]
+
+
+def create_app(predictor: Predictor, log: PredictionLog | None = None) -> FastAPI:
     app = FastAPI(title="SafeDrive AI", version="1")
+    log = log or PredictionLog()
 
     @app.get("/health")
     def health():
         return {"ok": True, "model_version": predictor.version, "threshold": predictor.threshold}
 
     @app.post("/predict")
-    def predict(req: PredictRequest):
+    def predict(req: PredictRequest, x_source: str = Header(default="app")):
         if not req.gsensor or not req.gyro or not req.gps_speed:
             raise HTTPException(422, "gsensor, gyro and gps_speed must not be empty")
         if any(len(r) != 3 for r in req.gsensor) or any(len(r) != 3 for r in req.gyro):
             raise HTTPException(422, "gsensor and gyro rows must be [x, y, z]")
-        return predictor.predict(req)
+        t0 = time.perf_counter()
+        out = predictor.predict(req)
+        log.add({
+            "ts": datetime.now().isoformat(timespec="seconds"),
+            "source": (x_source or "app")[:20],
+            "rows_in": out["input_rows"],
+            "rows_used": {"imu": TRAIN_IMU_ROWS, "speed": TRAIN_SPEED_ROWS},
+            "speed_before_kmh": round(float(req.gps_speed[0]), 1),
+            "features": {k: round(v, 4) for k, v in out["features"].items()},
+            "crash_score": out["crash_score"],
+            "threshold": predictor.threshold,
+            "prediction": out["prediction"],
+            "model_version": predictor.version,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+        })
+        return out
+
+    @app.get("/logs")
+    def logs(limit: int = 50):
+        return log.latest(max(1, min(limit, 500)))
+
+    @app.get("/", response_class=HTMLResponse)
+    def page():
+        return LOG_PAGE
 
     return app
+
+
+LOG_PAGE = (Path(__file__).with_name("log_page.html")).read_text(encoding="utf-8") \
+    if Path(__file__).with_name("log_page.html").exists() else "<h1>SafeDrive AI</h1>"
 
 
 if __name__ == "__main__":
@@ -145,4 +201,6 @@ if __name__ == "__main__":
         ap.error("give --model <random_forest_v1_final.joblib> or --demo")
     p = Predictor(args.model, args.demo)
     print(f"SafeDrive AI: {p.version}, threshold {p.threshold}")
-    uvicorn.run(create_app(p), host="0.0.0.0", port=args.port)
+    log_file = Path(args.model).with_name("predictions.jsonl") if args.model else None
+    print(f"Decision log: http://localhost:{args.port}/")
+    uvicorn.run(create_app(p, PredictionLog(path=log_file)), host="0.0.0.0", port=args.port)

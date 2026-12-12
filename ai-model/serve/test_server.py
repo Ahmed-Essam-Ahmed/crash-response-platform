@@ -79,3 +79,51 @@ def test_phone_rate_is_resampled_to_training_length():
     assert abs(f50["accel_mean"] - f100["accel_mean"]) < 0.01
     assert abs(f50["accel_max"] - f100["accel_max"]) < 0.2
     assert f50["speed_drop"] == f100["speed_drop"] == 60
+
+
+# --- decision log -----------------------------------------------------------
+
+def _body(crash=True):
+    g, gy, sp = _event(crash, np.random.default_rng(1))
+    return {"gsensor": g, "gyro": gy, "gps_speed": sp}
+
+
+def test_every_decision_is_logged_newest_first(tmp_path):
+    from server import PredictionLog
+    log = PredictionLog(path=tmp_path / "predictions.jsonl")
+    client = TestClient(create_app(Predictor(str(_bundle(tmp_path))), log=log))
+    r1 = client.post("/predict", json=_body(False)).json()
+    r2 = client.post("/predict", json=_body(True), headers={"X-Source": "demo"}).json()
+    rows = client.get("/logs?limit=10").json()
+    assert len(rows) == 2
+    assert rows[0]["source"] == "demo" and rows[1]["source"] == "app"
+    assert rows[0]["prediction"] == r2["prediction"] and rows[1]["prediction"] == r1["prediction"]
+    assert set(rows[0]["features"]) == set(FEATURES)
+    assert rows[0]["threshold"] == 0.19
+    assert rows[0]["rows_in"] == {"gsensor": 800, "gyro": 800, "gps_speed": 16}
+    assert rows[0]["latency_ms"] >= 0
+    assert (tmp_path / "predictions.jsonl").read_text().count("\n") == 2
+
+
+def test_log_keeps_only_the_newest(tmp_path):
+    from server import PredictionLog
+    log = PredictionLog(max_items=3)
+    for i in range(5):
+        log.add({"n": i})
+    assert [e["n"] for e in log.latest(10)] == [4, 3, 2]
+
+
+def test_log_page_is_served():
+    client = TestClient(create_app(Predictor(demo=True)))
+    r = client.get("/")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/html")
+    assert "SafeDrive AI" in r.text
+
+
+def test_demo_mode_server_also_logs():
+    client = TestClient(create_app(Predictor(demo=True)))
+    client.post("/predict", json=_body(True))
+    r = client.get("/logs")
+    assert r.status_code == 200
+    assert isinstance(r.json(), list) and len(r.json()) == 1
