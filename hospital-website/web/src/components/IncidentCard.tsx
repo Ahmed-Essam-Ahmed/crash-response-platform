@@ -78,7 +78,7 @@ export const IncidentCard = forwardRef<
                 )}
               </div>
 
-              <h3 className="mt-2 text-lg leading-snug font-semibold tracking-tight @xl:text-xl">
+              <h3 className="mt-2 text-lg leading-snug font-extrabold tracking-tight @xl:text-xl">
                 {headline}
               </h3>
               <p className="mt-1 text-sm font-medium text-ink-soft">{patientLine(incident)}</p>

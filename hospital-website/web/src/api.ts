@@ -395,6 +395,9 @@ export const DEMO_CONTROL_PASSWORD = 'control123';
 
 export const demoHospitals = () => request<DemoHospital[]>('/demo/control/hospitals');
 
+export const demoSummary = () =>
+  request<{ active_cases: number; waiting_cases: number }>('/demo/control/summary');
+
 export const demoOpen = (code: string) =>
   request<Session>(`/demo/control/open/${encodeURIComponent(code)}`, { method: 'POST' });
 

@@ -50,7 +50,7 @@ export function ResourcePanel({
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold tracking-tight">Your capacity</h2>
+        <h2 className="text-sm font-extrabold tracking-tight">Your capacity</h2>
         {canManage && (
           <button
             type="button"
@@ -123,7 +123,7 @@ export function ResourcePanel({
         </motion.div>
       )}
 
-      <h3 className="mt-5 text-2xs font-semibold tracking-[0.08em] text-muted uppercase">
+      <h3 className="mt-5 text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">
         Fleet status
       </h3>
       <ul className="mt-2.5 space-y-2">

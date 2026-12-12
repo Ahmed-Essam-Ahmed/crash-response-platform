@@ -100,6 +100,15 @@ class DemoRouterTest(unittest.TestCase):
         self.assertEqual(rows[target]["pending_offers"], 1)
         self.assertEqual(r.json()[0]["code"], target)  # busiest first
 
+    def test_summary_counts_cases_not_offers(self):
+        before = self.client.get("/demo/control/summary", headers=self._control_token()).json()
+        asyncio.run(intake.create_case(self.db, {"location": {"lat": 30.0310, "lon": 31.2290}, "severity": 6}))
+        after = self.client.get("/demo/control/summary", headers=self._control_token()).json()
+        self.assertEqual(after["waiting_cases"], before["waiting_cases"] + 1)
+        self.assertEqual(after["active_cases"], before["active_cases"])
+        with mock.patch.object(config, "DEMO_MODE", False):
+            self.assertEqual(self.client.get("/demo/control/summary").status_code, 404)
+
     def test_staff_cannot_use_control_room(self):
         h = self.db.query(models.Hospital).first()
         demo_seed.ensure_staff_user(self.db, h)

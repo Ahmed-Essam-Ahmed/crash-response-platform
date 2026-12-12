@@ -1,6 +1,6 @@
 /* Network map shell for LiveMap in `networkView` mode (authority + platform
  * registry). These classes overlay on top of the shared `.live-map` base in
- * index.css. All colours now come from the shared Rescue+ tokens (--primary,
+ * index.css. All colours now come from the shared SafeDrive tokens (--primary,
  * --signal, --sev-*, --line, --muted, --ink, --surface) — the legacy
  * `--adm-*` palette is retired. */
 

@@ -93,7 +93,7 @@ function CaseDrawer({
         <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-[var(--surface)] px-5 py-4">
           <div>
             <p className="text-2xs font-semibold tracking-[0.12em] text-muted uppercase">Active case</p>
-            <h2 className="mt-0.5 text-lg font-semibold tracking-tight">{caseId(alertId)}</h2>
+            <h2 className="mt-0.5 text-lg font-extrabold tracking-tight">{caseId(alertId)}</h2>
             <p className="text-xs text-muted">{incident.location.label ?? 'Location not recorded'}</p>
           </div>
           <button
@@ -148,7 +148,7 @@ function CaseDrawer({
 
           {incident.patient && (
             <div>
-              <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Casualty</h3>
+              <h3 className="text-xs font-extrabold tracking-wide text-muted uppercase">Casualty</h3>
               <p className="mt-1.5 text-sm">
                 {incident.patient.age != null ? `${incident.patient.age} years` : 'Age not recorded'}
                 {incident.patient.gender ? ` · ${incident.patient.gender}` : ''}
@@ -159,7 +159,7 @@ function CaseDrawer({
           )}
 
           <div>
-            <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Timeline</h3>
+            <h3 className="text-xs font-extrabold tracking-wide text-muted uppercase">Timeline</h3>
             {error && <p className="mt-2 text-xs text-[var(--sev-critical)]">{error}</p>}
             {!events.length && !error ? (
               <p className="mt-2 text-xs text-muted">Loading the case timeline…</p>
@@ -406,11 +406,11 @@ export function AuthorityLiveMap() {
             onToggleLayer={toggleLayer}
           />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-[var(--surface)] px-4 py-2.5 text-2xs text-muted">
-            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#0f766e]" /> Hospital</span>
-            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#c0392b]" /> Critical case</span>
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#141414]" /> Hospital</span>
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#E5322D]" /> Critical case</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#d97706]" /> Serious</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#2563eb]" /> Moderate</span>
-            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#0d9488]" /> Mild</span>
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#19B37A]" /> Mild</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#dc2626]" /> Ambulance moving</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#64748b]" /> Ambulance ready</span>
             <span className="flex items-center gap-1.5"><span className="h-0.5 w-5 rounded bg-[#669df8] ring-1 ring-[#1a5fb4]/40" /> Active route</span>
@@ -420,7 +420,7 @@ export function AuthorityLiveMap() {
         <aside className="card flex max-h-[640px] flex-col overflow-hidden">
           <div className="flex items-start justify-between gap-2 border-b border-line px-4 py-3">
             <div>
-              <h2 className="text-sm font-semibold tracking-tight">Active case queue</h2>
+              <h2 className="text-sm font-extrabold tracking-tight">Active case queue</h2>
               <p className="text-xs text-muted">Highest severity first · select to inspect</p>
             </div>
             <span className="chip rounded-full px-2 py-0.5 text-2xs font-semibold" data-tone="serious">

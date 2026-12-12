@@ -32,7 +32,7 @@ export function CardHeader({
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="truncate text-sm font-semibold tracking-tight">{title}</h2>
+          <h2 className="truncate text-sm font-extrabold tracking-tight">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
         </div>
       </div>

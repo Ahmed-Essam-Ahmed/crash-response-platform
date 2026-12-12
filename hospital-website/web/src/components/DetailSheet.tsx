@@ -20,7 +20,7 @@ function List({ label, items }: { label: string; items: string[] }) {
   if (clean.length === 0) return null;
   return (
     <section>
-      <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">{label}</h3>
+      <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">{label}</h3>
       <ul className="mt-2 flex flex-wrap gap-2">
         {clean.map((item) => (
           <li key={item} className="surface-2 rounded-full px-3 py-1 text-sm capitalize">
@@ -68,7 +68,7 @@ export function DetailSheet({ incident, onClose }: { incident: Incident | null; 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[oklch(0.15_0.02_264/0.35)] backdrop-blur-sm"
+            className="absolute inset-0 bg-[oklch(0.1_0_0/0.35)] backdrop-blur-sm"
           />
 
           <motion.aside
@@ -93,7 +93,7 @@ export function DetailSheet({ incident, onClose }: { incident: Incident | null; 
                   {severityWord(incident.severity)}
                   <span className="tnum ml-1.5 opacity-70">{incident.severity.toFixed(1)}/10</span>
                 </span>
-                <h2 className="tnum mt-2 text-lg font-semibold tracking-tight">{incident.alert_id}</h2>
+                <h2 className="tnum mt-2 text-lg font-extrabold tracking-tight">{incident.alert_id}</h2>
                 <p className="text-sm text-muted capitalize">{incident.status.replace(/_/g, ' ')}</p>
               </div>
               <motion.button
@@ -110,7 +110,7 @@ export function DetailSheet({ incident, onClose }: { incident: Incident | null; 
 
             <div className="flex-1 space-y-6 overflow-y-auto p-5">
               <section>
-                <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">
+                <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">
                   How it happened
                 </h3>
                 <p className="mt-2 text-sm">
@@ -142,7 +142,7 @@ export function DetailSheet({ incident, onClose }: { incident: Incident | null; 
               </div>
 
               <section>
-                <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">Where</h3>
+                <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">Where</h3>
                 <p className="mt-2 text-sm">
                   {incident.location.label ?? `${incident.location.lat.toFixed(5)}, ${incident.location.lon.toFixed(5)}`}
                 </p>
@@ -171,7 +171,7 @@ export function DetailSheet({ incident, onClose }: { incident: Incident | null; 
               </section>
 
               <section>
-                <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">Patient</h3>
+                <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">Patient</h3>
                 <dl className="mt-2.5 divide-y divide-[var(--line)] overflow-hidden rounded-xl border border-line">
                   <Row label="Name" value={patient?.name ?? 'Unknown'} />
                   <Row label="Age" value={patient?.age != null ? patient.age : '—'} />
@@ -190,7 +190,7 @@ export function DetailSheet({ incident, onClose }: { incident: Incident | null; 
               )}
 
               <section>
-                <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">What has happened</h3>
+                <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">What has happened</h3>
                 <ol className="mt-3">
                   {(incident.events ?? []).length === 0 && (
                     <li className="text-sm text-muted">No activity recorded yet.</li>

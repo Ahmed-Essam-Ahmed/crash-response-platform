@@ -18,6 +18,7 @@ import { Button } from './Button';
 import { AuroraBackground } from './AuroraBackground';
 import type { GeoResult } from '../types';
 import { ControlRoomEntry } from './control/ControlRoom';
+import { Wordmark } from './Logo';
 
 const PlatformAdmin = lazy(() => import('./PlatformAdmin').then((module) => ({ default: module.PlatformAdmin })));
 
@@ -326,7 +327,7 @@ function AcceptInvite({ token }: { token: string }) {
   return (
     <form onSubmit={submit} className="card space-y-4 p-5 sm:p-6">
       <div>
-        <h2 className="text-base font-semibold tracking-tight">Join your hospital</h2>
+        <h2 className="text-base font-extrabold tracking-tight">Join your hospital</h2>
         {details ? (
           <p className="mt-1 text-sm text-muted">
             {details.hospital} invited you as a {details.role}. The account will use{' '}
@@ -1005,13 +1006,7 @@ export function AuthScreen() {
         className="w-full max-w-lg"
       >
         <div className="mb-6 flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-[0.875rem] bg-primary text-base font-bold text-primary-fg shadow-soft">
-            R+
-          </span>
-          <div className="leading-tight">
-            <h1 className="text-lg font-semibold tracking-tight">Response Hub</h1>
-            <p className="text-sm text-muted">Hospital and platform access</p>
-          </div>
+          <Wordmark sub="Hospital and platform access" />
         </div>
 
         {inviteToken ? (

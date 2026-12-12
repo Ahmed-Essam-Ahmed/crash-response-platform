@@ -213,7 +213,7 @@ export function AuthorityDashboard() {
               <span className="size-1.5 rounded-full bg-current" />
               National overview · all of Egypt
             </span>
-            <h1 className="mt-3 text-[length:var(--text-2xl)] font-semibold tracking-tight">
+            <h1 className="mt-3 text-[length:var(--text-2xl)] font-extrabold tracking-tight">
               Road Safety Authority Dashboard
             </h1>
             <p className="mt-1 text-sm text-muted">

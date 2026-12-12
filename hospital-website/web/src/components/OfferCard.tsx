@@ -56,7 +56,7 @@ export const OfferCard = forwardRef<
                 {severityWord(offer.incident.severity)}
               </span>
             </div>
-            <h3 className="mt-2 text-lg leading-snug font-semibold tracking-tight">
+            <h3 className="mt-2 text-lg leading-snug font-extrabold tracking-tight">
               {patient?.name ? `${patient.name} needs a hospital` : 'A crash needs a hospital'}
             </h3>
             <MechanismLine mechanism={offer.incident.mechanism} />

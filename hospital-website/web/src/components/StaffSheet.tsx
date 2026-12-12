@@ -142,7 +142,7 @@ export function StaffSheet({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[oklch(0.15_0.02_264/0.35)] backdrop-blur-sm"
+            className="absolute inset-0 bg-[oklch(0.1_0_0/0.35)] backdrop-blur-sm"
           />
 
           <motion.aside
@@ -163,7 +163,7 @@ export function StaffSheet({
           >
             <header className="flex items-start justify-between gap-4 border-b border-line p-5">
               <div>
-                <h2 className="text-lg font-semibold tracking-tight">Team access</h2>
+                <h2 className="text-lg font-extrabold tracking-tight">Team access</h2>
                 <p className="text-sm text-muted">
                   Who at your hospital can use this console. Changes need the hospital admin password.
                 </p>
@@ -202,7 +202,7 @@ export function StaffSheet({
 
               {canManage && (
                 <form onSubmit={invite} className="space-y-3">
-                  <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">
+                  <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">
                     Invite a colleague
                   </h3>
                   <p className="text-xs text-muted">
@@ -229,7 +229,7 @@ export function StaffSheet({
 
               {canManage && invitations.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">
+                  <h3 className="text-2xs font-extrabold tracking-[0.08em] text-muted uppercase">
                     Invitations
                   </h3>
                   <ul className="divide-y divide-[var(--line)] overflow-hidden rounded-xl border border-line">

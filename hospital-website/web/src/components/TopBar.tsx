@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useTheme } from '../theme';
 import { Button } from './Button';
+import { LogoMark } from './Logo';
 import type { Hospital, User } from '../types';
 
 function useClockLabel() {
@@ -37,9 +38,7 @@ export function TopBar({
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/80 backdrop-blur-2xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-[100rem] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[0.875rem] bg-primary text-base font-bold text-primary-fg shadow-soft">
-          R+
-        </span>
+        <LogoMark className="size-10 shrink-0" />
 
         <div className="min-w-0 leading-tight">
           <p className="truncate text-[length:var(--text-base)] font-semibold tracking-tight">

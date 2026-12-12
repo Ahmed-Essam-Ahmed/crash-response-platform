@@ -39,7 +39,7 @@ export function Panel({
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold tracking-tight">{title}</h3>
+          <h3 className="text-sm font-extrabold tracking-tight">{title}</h3>
           {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
         </div>
         {action}

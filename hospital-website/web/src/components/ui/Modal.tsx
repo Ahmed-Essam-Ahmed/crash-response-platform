@@ -40,7 +40,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 bg-[oklch(0.2_0.02_235/0.5)] backdrop-blur-sm"
+        className="absolute inset-0 bg-[oklch(0.1_0_0/0.5)] backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
@@ -51,7 +51,7 @@ export function Modal({
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold">{title}</h2>
+            <h2 className="text-base font-extrabold">{title}</h2>
             {description && <p className="mt-1 text-sm text-muted">{description}</p>}
           </div>
           <button

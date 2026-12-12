@@ -275,7 +275,7 @@ export function Console() {
         {offers.length > 0 && (
           <section aria-labelledby="offers-heading" className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="offers-heading" className="text-lg font-semibold tracking-tight">
+              <h2 id="offers-heading" className="text-lg font-extrabold tracking-tight">
                 Waiting on you
               </h2>
               <p className="text-sm text-muted">
@@ -310,7 +310,7 @@ export function Console() {
           <section id="cases" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 className="text-xl font-semibold tracking-tight">Cases in your care</h1>
+                <h1 className="text-xl font-extrabold tracking-tight">Cases in your care</h1>
                 <p className="mt-0.5 text-sm text-muted" aria-live="polite">
                   {ready
                     ? stats.active === 0

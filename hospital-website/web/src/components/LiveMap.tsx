@@ -10,10 +10,10 @@ const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 const SEVERITY: Record<Tone, string> = {
-  critical: '#c0392b',
+  critical: '#E5322D',
   serious: '#d97706',
   moderate: '#2563eb',
-  mild: '#0d9488',
+  mild: '#19B37A',
 };
 
 const MOVING = new Set(['en_route', 'on_scene', 'transporting']);
@@ -134,7 +134,7 @@ function pin(color: string, glyph: string, ring: string) {
   });
 }
 
-const HOSPITAL_ICON = pin('#0f766e', 'H', '#0b4f4a');
+const HOSPITAL_ICON = pin('#141414', 'H', '#000000');
 const UNCLAIMED_HOSPITAL_ICON = pin('#94a3b8', '○', '#64748b');
 const AMBULANCE_ICON = (moving: boolean) =>
   pin(
@@ -474,7 +474,7 @@ export function LiveMap({
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between gap-3 px-5 pt-4">
         <div>
-          <h2 className="text-sm font-semibold tracking-tight">Live map</h2>
+          <h2 className="text-sm font-extrabold tracking-tight">Live map</h2>
           <p className="text-xs text-muted">
             Your hospital, live cases, and where your ambulances are right now
           </p>
@@ -506,10 +506,10 @@ export function LiveMap({
       </div>
       <ul className="flex flex-wrap gap-x-4 gap-y-1.5 px-5 py-3 text-2xs text-muted">
         <li className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#0f766e]" /> Your hospital
+          <span className="size-2.5 rounded-full bg-[#141414]" /> Your hospital
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#c0392b]" /> Critical case
+          <span className="size-2.5 rounded-full bg-[#E5322D]" /> Critical case
         </li>
         <li className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-[#d97706]" /> Serious
@@ -518,7 +518,7 @@ export function LiveMap({
           <span className="size-2.5 rounded-full bg-[#2563eb]" /> Moderate
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#0d9488]" /> Mild
+          <span className="size-2.5 rounded-full bg-[#19B37A]" /> Mild
         </li>
         <li className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-[#dc2626]" /> Ambulance moving

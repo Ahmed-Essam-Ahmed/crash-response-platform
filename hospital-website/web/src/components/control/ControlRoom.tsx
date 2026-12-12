@@ -4,6 +4,7 @@ import { Activity, Building2, LogOut, Search, Siren } from 'lucide-react';
 import * as api from '../../api';
 import type { DemoHospital } from '../../api';
 import { useAuth } from '../../auth';
+import { LogoMark } from '../Logo';
 
 const POLL_MS = 3000;
 
@@ -12,6 +13,7 @@ const POLL_MS = 3000;
 export function ControlRoom() {
   const { openAsHospital, signOut, session } = useAuth();
   const [rows, setRows] = useState<DemoHospital[] | null>(null);
+  const [summary, setSummary] = useState({ active_cases: 0, waiting_cases: 0 });
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [gov, setGov] = useState('');
@@ -22,9 +24,10 @@ export function ControlRoom() {
     let alive = true;
     const load = async () => {
       try {
-        const next = await api.demoHospitals();
+        const [next, sum] = await Promise.all([api.demoHospitals(), api.demoSummary()]);
         if (alive) {
           setRows(next);
+          setSummary(sum);
           setError(null);
         }
       } catch (e) {
@@ -58,11 +61,11 @@ export function ControlRoom() {
     const all = rows ?? [];
     return {
       hospitals: all.length,
-      active: all.reduce((n, r) => n + r.active_cases, 0),
-      pending: all.reduce((n, r) => n + r.pending_offers, 0),
+      active: summary.active_cases,
+      waiting: summary.waiting_cases,
       busy: all.filter((r) => r.active_cases + r.pending_offers > 0).length,
     };
-  }, [rows]);
+  }, [rows, summary]);
 
   const open = async (code: string) => {
     setOpening(code);
@@ -78,9 +81,7 @@ export function ControlRoom() {
     <div className="min-h-dvh bg-bg">
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-[100rem] flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
-          <span className="grid size-10 place-items-center rounded-[0.625rem] bg-signal text-signal-fg">
-            <Siren className="size-5" aria-hidden />
-          </span>
+          <LogoMark className="size-10 shrink-0" />
           <div className="min-w-0 leading-tight">
             <p className="font-display text-[length:var(--text-lg)] font-extrabold tracking-tight">
               Control room
@@ -106,7 +107,7 @@ export function ControlRoom() {
         <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totals">
           <Stat label="Hospitals" value={totals.hospitals} />
           <Stat label="Active cases" value={totals.active} hot={totals.active > 0} />
-          <Stat label="Waiting for a hospital" value={totals.pending} hot={totals.pending > 0} />
+          <Stat label="Waiting for a hospital" value={totals.waiting} hot={totals.waiting > 0} />
           <Stat label="Hospitals with cases" value={totals.busy} />
         </section>
 

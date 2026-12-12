@@ -76,8 +76,8 @@ function AccessGate({ onAccess }: { onAccess: (key: string) => void }) {
                 <Icon icon={ShieldCheck} size={22} />
               </div>
               <div>
-                <p className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted">Rescue+ / Registry admin</p>
-                <h1 className="font-display text-2xl font-semibold tracking-tight">Hospital registry</h1>
+                <p className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted">SafeDrive / Registry admin</p>
+                <h1 className="font-display text-2xl font-extrabold tracking-tight">Hospital registry</h1>
               </div>
             </div>
             <button
@@ -244,7 +244,7 @@ export function PlatformAdmin({ initialKey = '', onExit }: { initialKey?: string
           <p className="text-2xs font-semibold uppercase tracking-[0.12em] text-muted">
             Hospital onboarding · Egypt
           </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Registry console</h1>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Registry console</h1>
           <p className="mt-1 text-sm text-muted">
             Approve or reject hospital claims, and keep an eye on who is registered.
           </p>
@@ -424,7 +424,7 @@ export function PlatformAdmin({ initialKey = '', onExit }: { initialKey?: string
 
         <footer className="flex flex-wrap items-center justify-between gap-3 text-2xs font-semibold uppercase tracking-[0.08em] text-muted">
           <span>
-            Rescue+ <b className="text-ink">v3.0</b>
+            SafeDrive <b className="text-ink">v3.0</b>
           </span>
           <span className="flex items-center gap-2">
             <span

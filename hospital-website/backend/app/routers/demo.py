@@ -3,6 +3,7 @@
 - GET  /demo/scenario                 random driver + road point for the app's crash button
 - GET  /demo/status                  is demo mode on (sign-in page)
 - GET  /demo/control/hospitals        every active hospital with its live case counts
+- GET  /demo/control/summary        live case totals (cases, not offers)
 - POST /demo/control/open/{code}      sign the control room into that hospital's console
 """
 
@@ -99,6 +100,18 @@ def control_hospitals(db: Session = Depends(get_db), _: models.User = Depends(_c
     ]
     rows.sort(key=lambda r: (-(r["active_cases"] + r["pending_offers"]), r["name"]))
     return rows
+
+
+@router.get("/control/summary", dependencies=[Depends(_demo_on)])
+def control_summary(db: Session = Depends(get_db), _: models.User = Depends(_control)):
+    """Live CASE counts (a case broadcast to many hospitals counts once)."""
+    active = [s.value for s in ACTIVE_STATUSES]
+    q = db.query(func.count(models.Incident.id)).filter(models.Incident.status.in_(active))
+    return {
+        "active_cases": q.filter(models.Incident.hospital_id.isnot(None)).scalar() or 0,
+        "waiting_cases": db.query(func.count(models.Incident.id))
+        .filter(models.Incident.status.in_(active), models.Incident.hospital_id.is_(None)).scalar() or 0,
+    }
 
 
 @router.post("/control/open/{code}", dependencies=[Depends(_demo_on)])

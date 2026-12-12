@@ -35,7 +35,7 @@ export function AdminPasswordDialog({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
         onClick={onCancel}
-        className="absolute inset-0 bg-[oklch(0.15_0.02_264/0.45)] backdrop-blur-sm"
+        className="absolute inset-0 bg-[oklch(0.1_0_0/0.45)] backdrop-blur-sm"
       />
       <motion.form
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
@@ -52,7 +52,7 @@ export function AdminPasswordDialog({
         className="card relative w-full max-w-sm space-y-4 p-5"
       >
         <div>
-          <h2 className="text-base font-semibold tracking-tight">Confirm this change</h2>
+          <h2 className="text-base font-extrabold tracking-tight">Confirm this change</h2>
           <p className="mt-1 text-sm text-muted">
             {title} Enter your hospital admin password to continue. It is asked again for every change.
           </p>

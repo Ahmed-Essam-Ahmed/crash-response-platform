@@ -17,6 +17,7 @@ import {
   User,
 } from 'lucide-react';
 import { Tooltip } from './ui/Tooltip';
+import { LogoMark, Wordmark } from './Logo';
 
 type NavItem = {
   key: string;
@@ -96,15 +97,9 @@ export function AppShell({
         <div className="bg-surface/88 backdrop-blur-md">
           <div className={`mx-auto flex ${measure} items-center gap-4 px-4 py-2.5 sm:px-6`}>
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <a href="/" className="flex items-center gap-2 font-semibold">
-                <span className="grid size-9 place-items-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary-ink)]">
-                  <Icon icon={LifeBuoy} size={18} />
-                </span>
-                <div className="hidden flex-col leading-tight sm:flex">
-                  <span className="text-sm font-semibold font-display">Rescue+</span>
-                  <span className="text-2xs text-muted">National emergency response</span>
-                </div>
-                <span className="text-base font-semibold font-display sm:hidden">Rescue+</span>
+              <a href="/" className="flex items-center gap-2">
+                <Wordmark sub="Hospital response" className="hidden sm:flex" />
+                <LogoMark className="size-9 sm:hidden" />
               </a>
               {nav.length > 0 && (
                 <nav aria-label={typeof title === 'string' ? title : 'Main'} className="ml-2 hidden items-center gap-1 md:flex">

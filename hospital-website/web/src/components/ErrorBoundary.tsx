@@ -19,7 +19,7 @@ export class ErrorBoundary extends Component<
       return (
         <div className="grid min-h-dvh place-items-center px-4">
           <div className="card max-w-md space-y-3 p-6 text-sm">
-            <h1 className="text-lg font-semibold">Something went wrong</h1>
+            <h1 className="text-lg font-extrabold">Something went wrong</h1>
             <p className="text-muted">
               The dashboard could not render. Reload the page to start from a clean view.
             </p>
