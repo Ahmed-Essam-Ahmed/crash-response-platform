@@ -47,6 +47,22 @@ def ensure_staff_user(db, hospital: models.Hospital) -> models.User:
     return user
 
 
+CONTROL_EMAIL = "control@demo.safedrive"
+CONTROL_PASSWORD = "control123"
+CONTROL_ROLE = "demo_control"
+
+
+def ensure_control_user(db) -> models.User:
+    user = db.query(models.User).filter(models.User.email == CONTROL_EMAIL).first()
+    if user is None:
+        salt, digest = security.hash_password(CONTROL_PASSWORD)
+        user = models.User(hospital_id=None, email=CONTROL_EMAIL, full_name="Demo control room",
+                           password_hash=digest, password_salt=salt, role=CONTROL_ROLE)
+        db.add(user)
+        db.commit()
+    return user
+
+
 def seed_hospitals(db, path: Path) -> int:
     rows = json.loads(Path(path).read_text(encoding="utf-8"))
     existing = {code for (code,) in db.query(models.Hospital.code).all()}
@@ -112,6 +128,7 @@ def deactivate_hubs(db) -> int:
 
 
 def seed_all(db, data_dir: Path, phone: str) -> dict:
+    ensure_control_user(db)
     counts = {
         "hubs_off": deactivate_hubs(db),
         "hospitals": seed_hospitals(db, data_dir / "egypt_hospitals.json"),

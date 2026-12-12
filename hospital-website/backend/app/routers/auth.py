@@ -741,6 +741,10 @@ def login(payload: Credentials, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="email or password is incorrect")
     if not user.is_active:
         raise HTTPException(status_code=403, detail="this account has been deactivated")
+    from .. import config
+
+    if user.role == "demo_control" and not config.DEMO_MODE:
+        raise HTTPException(status_code=403, detail="the control room only exists in demo mode")
     if user.hospital_id is not None and not payload.hospital_code:
         raise HTTPException(
             status_code=403, detail="enter your hospital workspace code to sign in"

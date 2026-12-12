@@ -9,7 +9,7 @@ from . import migrations
 from .config import CORS_ORIGINS, DATABASE_URL, DEMO_CONTACT_PHONE, DEMO_DATA_DIR, DEMO_MODE
 from .db import SessionLocal, engine
 from .realtime import realtime
-from .routers import auth, cases, geo, me, stream
+from .routers import auth, cases, demo, geo, me, stream
 from .services import demo_seed, demo_source, escalation, hospital_registry, progression, registry
 from .services.hospital_seed import SEED_REGISTRY
 
@@ -65,6 +65,7 @@ app.include_router(geo.router)
 app.include_router(cases.router)
 app.include_router(me.router)
 app.include_router(stream.router)
+app.include_router(demo.router)
 
 
 @app.get("/health")

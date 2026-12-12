@@ -14,6 +14,12 @@ CREDENTIALS_ERROR = HTTPException(
 )
 
 
+def _is_demo_control(user) -> bool:
+    from . import config
+
+    return user.role == "demo_control" and config.DEMO_MODE
+
+
 def _user_for_token(db: Session, raw: str | None):
     if not raw:
         raise CREDENTIALS_ERROR
@@ -25,7 +31,7 @@ def _user_for_token(db: Session, raw: str | None):
     )
     if record is None or record.expires_at <= datetime.utcnow() or not record.user.is_active:
         raise CREDENTIALS_ERROR
-    if record.user.hospital is None and record.user.role != "authority":
+    if record.user.hospital is None and record.user.role != "authority" and not _is_demo_control(record.user):
         raise CREDENTIALS_ERROR
     return record.user
 
