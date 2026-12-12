@@ -49,6 +49,8 @@ def eligible_hospitals(db, incident) -> list[tuple[models.Hospital, float]]:
 
     ranked = []
     for hospital in db.query(models.Hospital).all():
+        if hospital.is_active is False:
+            continue
         if not triage.accepts(hospital.trauma_level, destination):
             continue
         if hospital.free_beds <= 0:

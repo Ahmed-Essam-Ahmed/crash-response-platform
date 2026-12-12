@@ -26,6 +26,7 @@ HOSPITAL_COLUMNS = {
     "admin_password_hash": "VARCHAR",
     "admin_password_salt": "VARCHAR",
     "created_at": "DATETIME",
+    "is_active": "BOOLEAN NOT NULL DEFAULT 1",
 }
 
 INCIDENT_COLUMNS = {

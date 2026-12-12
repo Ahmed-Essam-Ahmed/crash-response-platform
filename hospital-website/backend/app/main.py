@@ -6,11 +6,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import migrations
-from .config import CORS_ORIGINS, DATABASE_URL
+from .config import CORS_ORIGINS, DATABASE_URL, DEMO_CONTACT_PHONE, DEMO_DATA_DIR, DEMO_MODE
 from .db import SessionLocal, engine
 from .realtime import realtime
 from .routers import auth, cases, geo, me, stream
-from .services import demo_source, escalation, hospital_registry, progression, registry
+from .services import demo_seed, demo_source, escalation, hospital_registry, progression, registry
 from .services.hospital_seed import SEED_REGISTRY
 
 
@@ -21,13 +21,16 @@ async def lifespan(app: FastAPI):
     try:
         hospital_registry.seed_registry(db, SEED_REGISTRY)
         registry.seed(db)
-        if demo_source.enabled():
+        if DEMO_MODE:
+            # Real Egypt hospitals replace the synthetic hubs in demo mode.
+            demo_seed.seed_all(db, DEMO_DATA_DIR, DEMO_CONTACT_PHONE)
+        elif demo_source.enabled():
             demo_source.seed_hubs(db)
     finally:
         db.close()
 
     tasks = [asyncio.create_task(progression.run()), asyncio.create_task(escalation.run())]
-    if demo_source.enabled():
+    if demo_source.enabled() and not DEMO_MODE:
         tasks.append(asyncio.create_task(demo_source.run()))
     try:
         yield

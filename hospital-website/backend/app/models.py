@@ -10,6 +10,7 @@ from sqlalchemy import (
     String,
     Text,
 )
+from sqlalchemy import true
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 from .domain.lifecycle import Status
@@ -146,6 +147,9 @@ class Hospital(Base):
     beds_total: Mapped[int] = mapped_column(Integer, default=0)
     beds_occupied: Mapped[int] = mapped_column(Integer, default=0)
     current_load: Mapped[int] = mapped_column(Integer, default=0)
+    # False takes a hospital out of case offers without deleting its history
+    # (demo mode switches off the synthetic "Emergency Hospital" hubs this way).
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     # The hospital-wide password that unlocks sensitive changes. Deliberately
     # separate from any person's login password, set once at registration and
     # shared out-of-band, and required again on every sensitive action.
@@ -253,6 +257,23 @@ class EmergencyContact(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     incident = relationship("Incident", back_populates="contacts")
+
+
+class DemoDriver(Base):
+    """A fictional driver the demo crash button can pick (demo mode only)."""
+
+    __tablename__ = "demo_drivers"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(String, unique=True, index=True)
+    full_name: Mapped[str] = mapped_column(String)
+    age: Mapped[int] = mapped_column(Integer)
+    gender: Mapped[str] = mapped_column(String)
+    blood_type: Mapped[str | None] = mapped_column(String, nullable=True)
+    conditions: Mapped[str | None] = mapped_column(Text, nullable=True)
+    medications: Mapped[str | None] = mapped_column(Text, nullable=True)
+    allergies: Mapped[str | None] = mapped_column(Text, nullable=True)
+    contacts_json: Mapped[str] = mapped_column(Text, default="[]")
 
 
 class Incident(Base):

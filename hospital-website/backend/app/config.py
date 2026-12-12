@@ -86,3 +86,11 @@ INVITATION_TTL_HOURS = int(os.environ.get("INVITATION_TTL_HOURS", "72"))
 # Registry claims are reviewed by a platform operator, not a hospital tenant.
 # Leave unset to keep the review endpoints disabled.
 REGISTRY_REVIEW_KEY = os.environ.get("REGISTRY_REVIEW_KEY", "")
+
+# Demo mode (graduation demo): Egypt-wide hospitals with logins, demo drivers,
+# past crashes, the control room and the app's crash button. Off by default;
+# with it off every /demo route is 404 and nothing below is seeded.
+DEMO_MODE = os.environ.get("DEMO_MODE", "off") == "on"
+# The team number every demo emergency contact points at. Kept out of git.
+DEMO_CONTACT_PHONE = os.environ.get("DEMO_CONTACT_PHONE", "")
+DEMO_DATA_DIR = Path(__file__).resolve().parent / "data"
